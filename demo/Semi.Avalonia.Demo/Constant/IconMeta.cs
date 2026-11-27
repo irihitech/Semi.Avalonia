@@ -272,6 +272,8 @@ public static class IconMeta
         ["SemiIconH8"] = "Writing",
         ["SemiIconH9"] = "Writing",
         ["SemiIconHandle"] = "Interface",
+        ["SemiIconHardDrive"] = "Objects",
+        ["SemiIconHardDriveStroked"] = "Objects",
         ["SemiIconHash"] = "Communication",
         ["SemiIconHeartStroked"] = "Basic",
         ["SemiIconHelm"] = "Objects",
