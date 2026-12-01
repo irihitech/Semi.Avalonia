@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  build:
+    name: build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Semi.Avalonia, project: src/Semi.Avalonia }
+          - { name: ColorPicker, project: src/Semi.Avalonia.ColorPicker }
+          - { name: DataGrid, project: src/Semi.Avalonia.DataGrid }
+          - { name: TreeDataGrid, project: src/Semi.Avalonia.TreeDataGrid }
+          - { name: Demo.Desktop, project: demo/Semi.Avalonia.Demo.Desktop }
+          - { name: Llms, project: tools/Semi.Avalonia.Llms }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Build
+        run: dotnet build ${{ matrix.project }} -c Release
+
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Theme consistency (Llms)
+        run: dotnet run --project tools/Semi.Avalonia.Llms -- . "$RUNNER_TEMP/llms"
+
+      # Version strings differ on every bump and are not drift.
+      - name: Committed skill snapshot is current
+        run: |
+          set -euo pipefail
+          generated="$RUNNER_TEMP/llms/skills/semi-avalonia"
+          normalize() { sed -E 's/[0-9]+\.[0-9]+\.[0-9]+[0-9A-Za-z.-]*/<version>/g' "$1"; }
+          committed_files=$(cd .claude/skills/semi-avalonia && find . -type f | sort)
+          if [ "$committed_files" != "$(cd "$generated" && find . -type f | sort)" ]; then
+            echo "::error::.claude/skills/semi-avalonia does not contain the same files as a fresh run"
+            exit 1
+          fi
+          status=0
+          for file in $committed_files; do
+            if ! diff <(normalize ".claude/skills/semi-avalonia/$file") <(normalize "$generated/$file"); then
+              echo "::error file=.claude/skills/semi-avalonia/$file::stale, regenerate with tools/Semi.Avalonia.Llms"
+              status=1
+            fi
+          done
+          exit $status
