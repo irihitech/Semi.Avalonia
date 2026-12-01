@@ -2,6 +2,7 @@
     x:Class="Semi.Avalonia.Demo.Views.MainView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Semi.Avalonia.Demo.ViewModels"
@@ -14,7 +15,7 @@
     Margin="8"
     Background="Transparent"
     DrawerLayoutBehavior="{OnFormFactor Split, Mobile=Overlay}"
-    DrawerBackground="{DynamicResource SemiColorBackground1}"
+    DrawerBackground="{DynamicResource {x:Static semi:SemiTokens.ColorBackground1}}"
     DrawerLength="280"
     IsOpen="True">
 
@@ -79,7 +80,7 @@
 
                 <TextBlock
                     Margin="16,12"
-                    Foreground="{DynamicResource SemiColorText2}"
+                    Foreground="{DynamicResource {x:Static semi:SemiTokens.ColorText2}}"
                     IsVisible="{Binding ShowEmptySearchState}"
                     Text="{Binding EmptySearchMessage^}" />
             </StackPanel>
@@ -90,7 +91,7 @@
         <Grid ColumnDefinitions="*,Auto">
             <TextBlock
                 Classes="Tertiary"
-                FontSize="{DynamicResource SemiFontSizeSmall}"
+                FontSize="{DynamicResource {x:Static semi:SemiTokens.FontSizeSmall}}"
                 Margin="8,0,0,0"
                 Text="{Binding SemiVersion}"
                 VerticalAlignment="Center" />
