@@ -21,15 +21,33 @@ on:
         type: boolean
       Semi_Avalonia_DataGrid:
         description: 'Pack Semi.Avalonia.DataGrid'
-        default: false
+        default: true
         type: boolean
       Semi_Avalonia_TreeDataGrid:
         description: 'Pack Semi.Avalonia.TreeDataGrid'
         default: false
         type: boolean
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
 jobs:
+  gate:
+    name: consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Run
+        run: dotnet run --project tools/Semi.Avalonia.Llms -- . "$RUNNER_TEMP/llms"
+
   nuget:
+    needs: gate
     uses: ./.github/workflows/pack.yml
     with:
       Upload_to_NuGet: ${{ inputs.Upload_to_NuGet }}
@@ -40,47 +58,66 @@ jobs:
     secrets: inherit
 
   publish:
+    needs: gate
     uses: ./.github/workflows/publish.yml
 
   draft-release:
-    needs: [ nuget,publish ]
+    needs: [ nuget, publish ]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/download-artifact@v8
-
-      - name: Display structure of downloaded files
-        run: ls -R
-
-      - name: Zip artifacts
+      - name: Resolve tag
+        id: tag
+        env:
+          TAG_NAME: ${{ inputs.Tag_Name }}
         run: |
-          zip -rj Semi.Avalonia.Demo.Desktop.win-x64.zip Semi.Avalonia.Demo.Desktop.win-x64
-          zip -rj Semi.Avalonia.Demo.Desktop.win-x64.NativeAOT.zip Semi.Avalonia.Demo.Desktop.win-x64.NativeAOT
-          zip -rj Semi.Avalonia.Demo.Desktop.linux-x64.zip Semi.Avalonia.Demo.Desktop.linux-x64
-          zip -rj Semi.Avalonia.Demo.Desktop.linux-x64.NativeAOT.zip Semi.Avalonia.Demo.Desktop.linux-x64.NativeAOT
-          zip -rj Semi.Avalonia.Demo.Drm.linux-x64.zip Semi.Avalonia.Demo.Drm.linux-x64
-          zip -rj Semi.Avalonia.Demo.Drm.linux-x64.NativeAOT.zip Semi.Avalonia.Demo.Drm.linux-x64.NativeAOT
-          zip -rj Semi.Avalonia.Demo.Desktop.osx-arm64.zip Semi.Avalonia.Demo.Desktop.osx-arm64
-          cd Semi.Avalonia.Demo.Desktop.osx-arm64.NativeAOT
-          zip -r ../Semi.Avalonia.Demo.Desktop.osx-arm64.NativeAOT.zip .
-          cd "${GITHUB_WORKSPACE}"
-          zip -rj Semi.Avalonia.Demo.Desktop.osx-x64.zip Semi.Avalonia.Demo.Desktop.osx-x64
-          cd Semi.Avalonia.Demo.Desktop.osx-x64.NativeAOT
-          zip -r ../Semi.Avalonia.Demo.Desktop.osx-x64.NativeAOT.zip .
+          set -eu
+          tag="$TAG_NAME"
+          if [ -z "$tag" ]; then
+            if [[ "$GITHUB_REF" != refs/tags/* ]]; then
+              echo "::error::Tag_Name is empty and the run was not started from a tag."
+              exit 1
+            fi
+            tag="$GITHUB_REF_NAME"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Display structure of zipped files
-        run: ls -R
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*'
+          path: dist
+          merge-multiple: true
+
+      - name: Check for missing artifacts
+        env:
+          SELECTED: ${{ needs.publish.outputs.selected }}
+          ANDROID: ${{ needs.publish.outputs.android }}
+        run: |
+          set -euo pipefail
+          {
+            echo '| Artifact | Status |'
+            echo '| --- | --- |'
+            echo "| NuGet packages | $(ls dist/*.nupkg >/dev/null 2>&1 && echo ok || echo MISSING) |"
+            if [ "$ANDROID" = true ]; then
+              echo "| android-arm64 | $(ls dist/*.apk >/dev/null 2>&1 && echo ok || echo MISSING) |"
+            fi
+            for name in ${SELECTED//,/ }; do
+              if ls dist/"$name".* >/dev/null 2>&1; then status=ok; else status=MISSING; fi
+              echo "| $name | $status |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -q MISSING "$GITHUB_STEP_SUMMARY"; then
+            echo "::warning::Some artifacts are missing, see the job summary. Check the draft before publishing it."
+          fi
 
       - name: Release
         uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           generate_release_notes: true
           draft: true
-          tag_name: ${{ inputs.Tag_Name }}
+          tag_name: ${{ steps.tag.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          files: |
-            nugets/*.nupkg
-            android-arm64/*.apk
-            *.zip
-            Semi.Avalonia.Demo.Desktop.osx-arm64.dmg/Semi.Avalonia.Demo.Desktop.osx-arm64.dmg
-            Semi.Avalonia.Demo.Desktop.osx-x64.dmg/Semi.Avalonia.Demo.Desktop.osx-x64.dmg
+          files: dist/*
