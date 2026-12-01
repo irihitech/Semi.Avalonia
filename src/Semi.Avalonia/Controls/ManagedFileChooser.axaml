@@ -5,7 +5,8 @@
     xmlns:chrome="using:Avalonia.Controls.Chrome"
     xmlns:dialogs="using:Avalonia.Dialogs"
     xmlns:internal="using:Avalonia.Dialogs.Internal"
-    xmlns:cvt="using:Avalonia.Controls.Converters">
+    xmlns:cvt="using:Avalonia.Controls.Converters"
+    xmlns:semi="using:Semi.Avalonia">
     <Design.PreviewWith>
         <Border
             Width="800"
@@ -41,7 +42,7 @@
         <Setter Property="Template">
             <ControlTemplate x:DataType="internal:ManagedFileChooserViewModel" TargetType="dialogs:ManagedFileChooser">
                 <Border Padding="{DynamicResource ManagedFileChooserPadding}">
-                    <FlexPanel ColumnSpacing="{DynamicResource SemiSpacingTight}">
+                    <FlexPanel ColumnSpacing="{DynamicResource {x:Static semi:SemiTokens.SpacingTight}}">
                         <Border
                             Width="{DynamicResource ManagedFileChooserQuickLinksWidth}"
                             Flex.Shrink="0"
@@ -54,7 +55,7 @@
                                 SelectedIndex="{Binding QuickLinksSelectedIndex}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SemiSpacingSuperTight}">
+                                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource {x:Static semi:SemiTokens.SpacingSuperTight}}">
                                             <PathIcon
                                                 Theme="{DynamicResource InnerPathIcon}"
                                                 Data="{Binding IconKey, Converter={StaticResource Icons}}"
@@ -68,11 +69,11 @@
                         <FlexPanel
                             Flex.Grow="1"
                             Direction="Column"
-                            RowSpacing="{DynamicResource SemiSpacingTight}">
+                            RowSpacing="{DynamicResource {x:Static semi:SemiTokens.SpacingTight}}">
                             <FlexPanel
                                 Name="NavBar"
                                 Flex.Shrink="0"
-                                ColumnSpacing="{DynamicResource SemiSpacingTight}">
+                                ColumnSpacing="{DynamicResource {x:Static semi:SemiTokens.SpacingTight}}">
                                 <Button
                                     Command="{Binding GoUp}"
                                     Content="{DynamicResource ManagedFileChooserUpButtonGlyph}"
@@ -173,7 +174,7 @@
                             </Border>
                             <FlexPanel
                                 Flex.Shrink="0"
-                                ColumnSpacing="{DynamicResource SemiSpacingTight}">
+                                ColumnSpacing="{DynamicResource {x:Static semi:SemiTokens.SpacingTight}}">
                                 <TextBox
                                     Flex.Grow="1"
                                     Flex.Basis="0"
@@ -188,7 +189,7 @@
                             </FlexPanel>
                             <FlexPanel
                                 Flex.Shrink="0"
-                                ColumnSpacing="{DynamicResource SemiSpacingTight}">
+                                ColumnSpacing="{DynamicResource {x:Static semi:SemiTokens.SpacingTight}}">
                                 <CheckBox
                                     VerticalAlignment="Center"
                                     Content="{DynamicResource STRING_CHOOSER_SHOW_HIDDEN_FILES}"
