@@ -2,6 +2,7 @@
 using Avalonia;
 using Avalonia.Dialogs;
 using Avalonia.Media;
+using Semi.Avalonia.Demo.Controls;
 using Semi.Avalonia.Demo.Fonts;
 
 namespace Semi.Avalonia.Demo.Desktop;
@@ -29,6 +30,10 @@ sealed class Program
     public static AppBuilder BuildAvaloniaApp()
     {
         var appBuilder = AppBuilder.Configure<App>()
+            .With(new ManagedFileDialogOptions
+            {
+                ContentRootFactory = () => new ManagedFileChooserWindow(),
+            })
             .UseManagedSystemDialogs()
             .UsePlatformDetect()
             .With(new Win32PlatformOptions())

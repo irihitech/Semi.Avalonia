@@ -1,22 +1,29 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Dialog window: content size (ManagedFileChooser tokens) plus the drawn chrome (32px title bar + 4px frame)  -->
+    <x:Double x:Key="ManagedFileChooserWindowWidth">768</x:Double>
+    <x:Double x:Key="ManagedFileChooserWindowHeight">540</x:Double>
+    <x:Double x:Key="ManagedFileChooserMinWidth">740</x:Double>
+    <x:Double x:Key="ManagedFileChooserMinHeight">360</x:Double>
     <StaticResource x:Key="ManagedFileChooserPadding" ResourceKey="SemiThicknessTight" />
-    <Thickness x:Key="ManagedFileChooserQuickLinksMargin">0 0 8 0</Thickness>
+    <x:Double x:Key="ManagedFileChooserQuickLinksWidth">132</x:Double>
     <StaticResource x:Key="ManagedFileChooserQuickLinksPadding" ResourceKey="SemiThicknessExtraTight" />
     <StaticResource x:Key="ManagedFileChooserFileListPadding" ResourceKey="SemiThicknessTight" />
-    <Thickness x:Key="ManagedFileChooserNavBarMargin">0 0 0 8</Thickness>
-    <Thickness x:Key="ManagedFileChooserFooterMargin">0 8 0 0</Thickness>
-    <Thickness x:Key="ManagedFileChooserFileNameRowMargin">0 0 0 8</Thickness>
-    <Thickness x:Key="ManagedFileChooserFilterMargin">8 0 0 0</Thickness>
+    <x:Double x:Key="ManagedFileChooserFilterWidth">140</x:Double>
 
     <StaticResource x:Key="ManagedFileChooserHeaderHeight" ResourceKey="SemiHeightControlSmall" />
     <StaticResource x:Key="ManagedFileChooserHeaderCellMargin" ResourceKey="SemiThicknessTight" />
+    <GridLength x:Key="ManagedFileChooserColumnIconWidth">20</GridLength>
+    <GridLength x:Key="ManagedFileChooserColumnSplitterWidth">8</GridLength>
+    <GridLength x:Key="ManagedFileChooserColumnModifiedWidth">150</GridLength>
+    <GridLength x:Key="ManagedFileChooserColumnTypeWidth">90</GridLength>
+    <GridLength x:Key="ManagedFileChooserColumnSizeWidth">90</GridLength>
 
     <StaticResource x:Key="ManagedFileChooserUpButtonGlyph" ResourceKey="SemiIconArrowUp" />
     <StaticResource x:Key="ManagedFileChooserFolderIcon" ResourceKey="SemiIconFolder" />
     <StaticResource x:Key="ManagedFileChooserVolumeIcon" ResourceKey="SemiIconHardDrive" />
     <StaticResource x:Key="ManagedFileChooserFileIcon" ResourceKey="SemiIconFile" />
 
-    <x:Double x:Key="ManagedFileChooserOverwritePromptMaxWidth">400</x:Double>
+    <x:Double x:Key="ManagedFileChooserOverwritePromptMaxWidth">320</x:Double>
     <StaticResource x:Key="ManagedFileChooserOverwritePromptPadding" ResourceKey="SemiThicknessBaseTight" />
     <StaticResource x:Key="ManagedFileChooserOverwritePromptSpacing" ResourceKey="SemiSpacingBaseTight" />
 </ResourceDictionary>

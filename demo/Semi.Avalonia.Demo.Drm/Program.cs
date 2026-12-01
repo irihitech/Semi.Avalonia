@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Globalization;
-using System.Linq;
 using System.Threading;
 using Avalonia;
 using Avalonia.Dialogs;
+using Semi.Avalonia.Demo.Controls;
 using Semi.Avalonia.Demo.Fonts;
 
 namespace Semi.Avalonia.Demo.Drm;
@@ -39,12 +39,18 @@ sealed class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    {
+        return AppBuilder.Configure<App>()
+            .With(new ManagedFileDialogOptions
+            {
+                ContentRootFactory = () => new ManagedFileChooserWindow(),
+            })
             .UseManagedSystemDialogs()
             .UsePlatformDetect()
             .With(new X11PlatformOptions { EnableDrawnDecorations = true })
             .WithSourceHanSansCNFont()
             .LogToTrace();
+    }
 
     private static void SilenceConsole()
     {

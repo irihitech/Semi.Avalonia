@@ -32,7 +32,7 @@ Every control themed by Semi, with its style classes and ControlTheme variants, 
 - **ItemsControl**: shared resources.
 - **Label** ([page](https://irihitech.github.io/Semi.Avalonia/controls/Label.md)): classes Amber, Blue, Circle, Code, Colorful, Cyan, Danger, Ghost, Gradient, Green, Grey, H1, H2, H3, H4, H5, H6, Indigo, Large, LightBlue, LightGreen, Lime, Mark, Orange, Pink, Purple, Quaternary, Red, Secondary, Solid, Success, Teal, Tertiary, Violet, Warning, White, Yellow; themes TagLabel, TitleLabel; 98 override keys.
 - **ListBox** ([page](https://irihitech.github.io/Semi.Avalonia/controls/ListBox.md)): classes Large, Small; themes ButtonRadioGroupListBox, ButtonRadioGroupListBoxItem, CardCheckGroupListBox, CardCheckGroupListBoxItem, CardRadioGroupListBox, CardRadioGroupListBoxItem, CheckGroupListBox, CheckGroupListBoxItem, PureCardRadioGroupListBox, PureCardRadioGroupListBoxItem, RadioGroupListBox, RadioGroupListBoxItem; 11 override keys.
-- **ManagedFileChooser** ([page](https://irihitech.github.io/Semi.Avalonia/controls/ManagedFileChooser.md)): 4 override keys.
+- **ManagedFileChooser** ([page](https://irihitech.github.io/Semi.Avalonia/controls/ManagedFileChooser.md)): themes ManagedFileChooserWindow; 4 override keys.
 - **Menu** ([page](https://irihitech.github.io/Semi.Avalonia/controls/Menu.md)): themes MenuScrollViewer, TopLevelMenuItem; 17 override keys.
 - **MenuFlyoutPresenter**: themes HorizontalMenuFlyoutPresenter.
 - **NavigationPage** ([page](https://irihitech.github.io/Semi.Avalonia/controls/NavigationPage.md)): classes Large; 2 override keys.
