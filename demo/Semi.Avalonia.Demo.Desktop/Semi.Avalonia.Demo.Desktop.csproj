@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <Import Project="..\..\Version.props" />
+    <Import Project="..\..\src\Version.props" />
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -33,25 +34,5 @@
     <ProjectReference Include="..\Semi.Avalonia.Demo.Fonts\Semi.Avalonia.Demo.Fonts.csproj"/>
   </ItemGroup>
 
-  <UsingTask TaskName="ExpandMacOSPlistVersion" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
-    <ParameterGroup>
-      <InputFile ParameterType="System.String" Required="true"/>
-      <OutputFile ParameterType="System.String" Required="true"/>
-      <AppVersion ParameterType="System.String" Required="true"/>
-    </ParameterGroup>
-    <Task>
-      <Code Type="Fragment" Language="cs"><![CDATA[
-var token = "$" + "(Version)";
-System.IO.File.WriteAllText(
-    OutputFile,
-    System.IO.File.ReadAllText(InputFile).Replace(token, AppVersion));
-]]></Code>
-    </Task>
-  </UsingTask>
-  <Target Name="ExpandMacOSInfoPlist" AfterTargets="Publish">
-    <ExpandMacOSPlistVersion
-      InputFile="$(MSBuildProjectDirectory)/Info-macOS.plist"
-      OutputFile="$(PublishDir)Info-macOS.plist"
-      AppVersion="$(Version)"/>
-  </Target>
+  <Import Project="Semi.Avalonia.Demo.Desktop.macOS.targets"/>
 </Project>
