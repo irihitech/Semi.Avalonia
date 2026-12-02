@@ -1,328 +1,170 @@
-name: Publish Demo
+﻿name: Publish Demo
 
 on:
   workflow_dispatch:
     inputs:
-      win-x64:
-        description: 'Windows x64'
-        default: false
-        type: boolean
-      win-x64-aot:
-        description: 'Windows x64 AOT'
-        default: false
-        type: boolean
-      linux-x64:
-        description: 'Linux x64'
-        default: false
-        type: boolean
-      linux-x64-aot:
-        description: 'Linux x64 AOT'
-        default: false
-        type: boolean
-      drm-linux-x64:
-        description: 'DRM Linux x64'
-        default: false
-        type: boolean
-      drm-linux-x64-aot:
-        description: 'DRM Linux x64 AOT'
-        default: false
-        type: boolean
-      osx-arm64:
-        description: 'macOS arm64'
-        default: false
-        type: boolean
-      osx-arm64-aot:
-        description: 'macOS arm64 AOT'
-        default: false
-        type: boolean
-      osx-x64:
-        description: 'macOS Intel x64'
-        default: false
-        type: boolean
-      osx-x64-aot:
-        description: 'macOS Intel x64 AOT'
-        default: false
-        type: boolean
-      android-arm64:
-        description: 'Android arm64'
-        default: false
-        type: boolean
+      platform:
+        description: 'Platform (osx = both arm64 and x64)'
+        type: choice
+        options: [all, win-x64, linux-x64, drm-linux-x64, osx, android-arm64]
+        default: all
+      mode:
+        description: 'Build mode (ignored for Android)'
+        type: choice
+        options: [all, single-file, aot]
+        default: all
   workflow_call:
     inputs:
-      win-x64:
-        type: boolean
-        default: true
-      win-x64-aot:
-        type: boolean
-        default: true
-      linux-x64:
-        type: boolean
-        default: true
-      linux-x64-aot:
-        type: boolean
-        default: true
-      drm-linux-x64:
-        type: boolean
-        default: true
-      drm-linux-x64-aot:
-        type: boolean
-        default: true
-      osx-arm64:
-        type: boolean
-        default: true
-      osx-arm64-aot:
-        type: boolean
-        default: true
-      osx-x64:
-        type: boolean
-        default: true
-      osx-x64-aot:
-        type: boolean
-        default: true
-      android-arm64:
-        type: boolean
-        default: true
+      platform:
+        type: string
+        default: all
+      mode:
+        type: string
+        default: all
+    outputs:
+      selected:
+        description: 'Comma-separated artifact names chosen by `select` (Android excluded)'
+        value: ${{ jobs.select.outputs.selected }}
+      android:
+        description: 'Whether the Android job was selected'
+        value: ${{ jobs.select.outputs.android }}
+
+# Not github.workflow: in a called workflow that is the caller's name, and the
+# jobs get cancelled when the group equals the caller's own.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  # Packages and the program inside them are named "<DEMO>-<target>[-aot].<version>".
+  DEMO: Semi.Avalonia.Demo
+  DESKTOP: demo/Semi.Avalonia.Demo.Desktop
+  DRM: demo/Semi.Avalonia.Demo.Drm
+  ANDROID: demo/Semi.Avalonia.Demo.Android
+  VERSION_FILE: src/Version.props
 
 jobs:
-  win-x64:
-    if: ${{inputs.win-x64}}
-    runs-on: windows-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Publish win-x64
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r win-x64 -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.win-x64
-          path: |
-            publish
-            !publish/*.pdb
-
-  win-x64-aot:
-    if: ${{inputs.win-x64-aot}}
-    runs-on: windows-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Enable Native AOT in .csproj
-        run: sed -i 's#<!--<PublishAot>true</PublishAot>-->#<PublishAot>true</PublishAot>#' demo/Semi.Avalonia.Demo.Desktop/Semi.Avalonia.Demo.Desktop.csproj
-      - name: Publish win-x64 AOT
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r win-x64 -c Release -o publish
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.win-x64.NativeAOT
-          path: |
-            publish
-            !publish/*.pdb
-
-  linux-x64:
-    if: ${{inputs.linux-x64}}
+  select:
+    name: select
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      selected: ${{ steps.m.outputs.selected }}
+      android: ${{ steps.m.outputs.android }}
+      version: ${{ steps.m.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Publish linux-x64
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r linux-x64 -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.linux-x64
-          path: |
-            publish
-            !publish/*.pdb
-
-  linux-x64-aot:
-    if: ${{inputs.linux-x64-aot}}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Enable Native AOT in .csproj
-        run: sed -i 's#<!--<PublishAot>true</PublishAot>-->#<PublishAot>true</PublishAot>#' demo/Semi.Avalonia.Demo.Desktop/Semi.Avalonia.Demo.Desktop.csproj
-      - name: Publish linux-x64 AOT
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r linux-x64 -c Release -o publish
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.linux-x64.NativeAOT
-          path: |
-            publish
-            !publish/*.pdb
-
-  drm-linux-x64:
-    if: ${{inputs.drm-linux-x64}}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Publish linux-x64 DRM
-        run: dotnet publish demo/Semi.Avalonia.Demo.Drm -r linux-x64 -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Drm.linux-x64
-          path: |
-            publish
-            !publish/*.pdb
-
-  drm-linux-x64-aot:
-    if: ${{inputs.drm-linux-x64-aot}}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Enable Native AOT in .csproj
-        run: sed -i 's#<!--<PublishAot>true</PublishAot>-->#<PublishAot>true</PublishAot>#' demo/Semi.Avalonia.Demo.Drm/Semi.Avalonia.Demo.Drm.csproj
-      - name: Publish linux-x64 AOT
-        run: dotnet publish demo/Semi.Avalonia.Demo.Drm -r linux-x64 -c Release -o publish
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Drm.linux-x64.NativeAOT
-          path: |
-            publish
-            !publish/*.pdb
-
-  osx-arm64:
-    if: ${{inputs.osx-arm64}}
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Publish osx-arm64
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r osx-arm64 -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
-
-      - name: Create .app bundle and DMG (create-dmg)
+      - id: m
+        env:
+          PLAT: ${{ inputs.platform }}
+          MODE: ${{ inputs.mode }}
         run: |
-          set -euo pipefail
-          APP_DIR="bundle/Semi.Avalonia.Demo.app"
-          MACOS_DIR="${APP_DIR}/Contents/MacOS"
-          mkdir -p "${MACOS_DIR}"
-          cp -R publish/. "${MACOS_DIR}/"
-          chmod +x "${MACOS_DIR}/Semi.Avalonia.Demo.Desktop"
-          cp publish/Info-macOS.plist "${APP_DIR}/Contents/Info.plist"
-          codesign --force --deep --sign - "${APP_DIR}"
-          mkdir -p dmg_stage
-          ditto "${APP_DIR}" "dmg_stage/Semi.Avalonia.Demo.app"
-          brew install create-dmg
-          rm -f Semi.Avalonia.Demo.Desktop.osx-arm64.dmg
-          create-dmg \
-            --volname "Semi Avalonia Demo" \
-            --window-pos 200 120 \
-            --window-size 640 400 \
-            --icon-size 100 \
-            --icon "Semi.Avalonia.Demo.app" 175 185 \
-            --hide-extension "Semi.Avalonia.Demo.app" \
-            --app-drop-link 455 185 \
-            --skip-jenkins \
-            "Semi.Avalonia.Demo.Desktop.osx-arm64.dmg" \
-            "dmg_stage"
+          set -eu
+          VERSION="$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' "$VERSION_FILE" | head -1)"
+          if [ -z "$VERSION" ]; then
+            echo "::error::no <Version> in $VERSION_FILE" >&2
+            exit 1
+          fi
+          entries=()
+          names=()
+          emit() { # target project rid os aot
+            local target="$1" project="$2" rid="$3" os="$4" aot="$5" job="$1"
+            local group="$rid"
+            local file="$DEMO-$target"
+            local bin
+            bin="$(basename "$project")"
+            if [ "$aot" = true ]; then file="$file-aot"; job="$job-aot"; fi
+            if [ "$rid" = osx-arm64 ] || [ "$rid" = osx-x64 ]; then group=osx; fi
+            if [ "$project" = "$DRM" ]; then group="drm-$rid"; fi
+            if [ "$PLAT" != all ] && [ "$PLAT" != "$group" ]; then return 0; fi
+            if [ "$aot" = true ] && [ "$MODE" = single-file ]; then return 0; fi
+            if [ "$aot" = false ] && [ "$MODE" = aot ]; then return 0; fi
+            entries+=("{\"job\":\"$job\",\"file\":\"$file.$VERSION\",\"bin\":\"$bin\",\"arch\":\"${rid#osx-}\",\"project\":\"$project\",\"rid\":\"$rid\",\"os\":\"$os\",\"aot\":$aot}")
+            names+=("$file")
+          }
+          emit win-x64         "$DESKTOP" win-x64     windows-latest false
+          emit win-x64         "$DESKTOP" win-x64     windows-latest true
+          emit linux-x64       "$DESKTOP" linux-x64   ubuntu-latest  false
+          emit linux-x64       "$DESKTOP" linux-x64   ubuntu-latest  true
+          emit drm-linux-x64   "$DRM"     linux-x64   ubuntu-latest  false
+          emit drm-linux-x64   "$DRM"     linux-x64   ubuntu-latest  true
+          emit osx-arm64       "$DESKTOP" osx-arm64   macos-latest   false
+          emit osx-arm64       "$DESKTOP" osx-arm64   macos-latest   true
+          emit osx-x64         "$DESKTOP" osx-x64     macos-latest   false
+          emit osx-x64         "$DESKTOP" osx-x64     macos-latest   true
 
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.osx-arm64
-          path: |
-            publish
-            !publish/*.pdb
+          android=false
+          if [ "$PLAT" = all ] || [ "$PLAT" = android-arm64 ]; then
+            if [ "$MODE" != aot ]; then android=true; fi
+          fi
+          if [ "${#entries[@]}" -eq 0 ] && [ "$android" != true ]; then
+            echo "::error::nothing to publish for platform=${PLAT} mode=${MODE}" >&2
+            exit 1
+          fi
+          {
+            echo "matrix={\"include\":[$(IFS=,; echo "${entries[*]:-}")]}"
+            echo "selected=$(IFS=,; echo "${names[*]:-}")"
+            echo "android=$android"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Upload macOS DMG
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.osx-arm64.dmg
-          path: Semi.Avalonia.Demo.Desktop.osx-arm64.dmg
-
-  osx-x64:
-    if: ${{inputs.osx-x64}}
-    runs-on: macos-latest
+  publish:
+    needs: select
+    name: publish (${{ matrix.job }})
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Publish osx-x64
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r osx-x64 -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
+      - name: Publish (single file)
+        if: ${{ !matrix.aot }}
+        run: dotnet publish ${{ matrix.project }} -r ${{ matrix.rid }} -c Release -o publish --sc /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
 
-      - name: Create .app bundle and DMG (create-dmg)
-        run: |
-          set -euo pipefail
-          APP_DIR="bundle/Semi.Avalonia.Demo.app"
-          MACOS_DIR="${APP_DIR}/Contents/MacOS"
-          mkdir -p "${MACOS_DIR}"
-          cp -R publish/. "${MACOS_DIR}/"
-          chmod +x "${MACOS_DIR}/Semi.Avalonia.Demo.Desktop"
-          cp publish/Info-macOS.plist "${APP_DIR}/Contents/Info.plist"
-          codesign --force --deep --sign - "${APP_DIR}"
-          mkdir -p dmg_stage
-          ditto "${APP_DIR}" "dmg_stage/Semi.Avalonia.Demo.app"
-          brew install create-dmg
-          rm -f Semi.Avalonia.Demo.Desktop.osx-x64.dmg
-          create-dmg \
-            --volname "Semi Avalonia Demo" \
-            --window-pos 200 120 \
-            --window-size 640 400 \
-            --icon-size 100 \
-            --icon "Semi.Avalonia.Demo.app" 175 185 \
-            --hide-extension "Semi.Avalonia.Demo.app" \
-            --app-drop-link 455 185 \
-            --skip-jenkins \
-            "Semi.Avalonia.Demo.Desktop.osx-x64.dmg" \
-            "dmg_stage"
+      - name: Publish (Native AOT)
+        if: ${{ matrix.aot }}
+        run: dotnet publish ${{ matrix.project }} -r ${{ matrix.rid }} -c Release -o publish -p:PublishAot=true
 
-      - name: Upload a Build Artifact
+      # macOS renames it while assembling the .app bundle.
+      - name: Rename main program
+        if: runner.os != 'macOS'
+        shell: bash
+        env:
+          EXE: ${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: mv "publish/${{ matrix.bin }}${EXE}" "publish/${{ matrix.file }}${EXE}"
+
+      # Zipped here because upload-artifact drops the executable bit.
+      - name: Zip
+        if: runner.os == 'Linux'
+        run: (cd publish && zip -r "../${{ matrix.file }}.zip" . -x '*.pdb' '*.dbg')
+
+      # "." would name the entries "./x", which Explorer's zip reader drops;
+      # cmd leaves the glob for tar to expand, so cd first.
+      - name: Zip
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: cd publish && tar.exe -a -cf "..\${{ matrix.file }}.zip" --exclude *.pdb *
+
+      - name: macOS .app bundle and DMG
+        if: runner.os == 'macOS'
+        run: bash scripts/pack-macos-dmg.sh ${{ matrix.arch }} publish "${{ matrix.file }}.dmg"
+
+      - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: Semi.Avalonia.Demo.Desktop.osx-x64
-          path: |
-            publish
-            !publish/*.pdb
-
-      - name: Upload macOS DMG (Intel)
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.osx-x64.dmg
-          path: Semi.Avalonia.Demo.Desktop.osx-x64.dmg
-
-  osx-arm64-aot:
-    if: ${{inputs.osx-arm64-aot}}
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Enable Native AOT in .csproj
-        run: sed -i '' 's#<!--<PublishAot>true</PublishAot>-->#<PublishAot>true</PublishAot>#' demo/Semi.Avalonia.Demo.Desktop/Semi.Avalonia.Demo.Desktop.csproj
-      - name: Publish osx-arm64 AOT
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r osx-arm64 -c Release -o publish
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.osx-arm64.NativeAOT
-          path: |
-            publish
-            !publish/*.pdb
-
-  osx-x64-aot:
-    if: ${{inputs.osx-x64-aot}}
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Enable Native AOT in .csproj
-        run: sed -i '' 's#<!--<PublishAot>true</PublishAot>-->#<PublishAot>true</PublishAot>#' demo/Semi.Avalonia.Demo.Desktop/Semi.Avalonia.Demo.Desktop.csproj
-      - name: Publish osx-x64 AOT
-        run: dotnet publish demo/Semi.Avalonia.Demo.Desktop -r osx-x64 -c Release -o publish
-      - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: Semi.Avalonia.Demo.Desktop.osx-x64.NativeAOT
-          path: |
-            publish
-            !publish/*.pdb
+          name: ${{ matrix.file }}
+          path: ${{ matrix.file }}.*
+          if-no-files-found: error
 
   android-arm64:
-    if: ${{inputs.android-arm64 }}
+    name: publish (android-arm64)
+    needs: select
+    if: needs.select.outputs.android == 'true'
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -330,11 +172,15 @@ jobs:
       - name: Install Android workload
         run: dotnet workload install android
       - name: Restore Dependencies
-        run: dotnet restore demo/Semi.Avalonia.Demo.Android
+        run: dotnet restore ${{ env.ANDROID }}
       - name: Publish Android
-        run: dotnet publish demo/Semi.Avalonia.Demo.Android -c Release -f net10.0-android --no-restore -o publish /p:RuntimeIdentifier=android-arm64
-      - name: Upload a Build Artifact
+        run: dotnet publish ${{ env.ANDROID }} -c Release -f net10.0-android --no-restore -o publish /p:RuntimeIdentifier=android-arm64
+      - name: Rename
+        shell: bash
+        run: mv publish/*-Signed.apk "$DEMO-android-arm64.${{ needs.select.outputs.version }}.apk"
+      - name: Upload
         uses: actions/upload-artifact@v7
         with:
           name: android-arm64
-          path: publish/*Signed.apk
+          path: ${{ env.DEMO }}-android-arm64.${{ needs.select.outputs.version }}.apk
+          if-no-files-found: error

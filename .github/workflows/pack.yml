@@ -1,12 +1,21 @@
-name: Pack to NuGet
+name: Pack
 
 on:
   workflow_dispatch:
     inputs:
+      Target:
+        description: 'Where the packages go'
+        type: choice
+        options: [NuGet, Nightly]
+        default: NuGet
       Upload_to_NuGet:
-        description: 'Upload to NuGet'
+        description: 'Upload to NuGet (Target: NuGet)'
         default: true
         type: boolean
+      Version_Prefix:
+        description: 'Version prefix (Target: Nightly)'
+        default: '12.0.999'
+        type: string
       Semi_Avalonia:
         description: 'Pack Semi.Avalonia'
         default: true
@@ -17,7 +26,7 @@ on:
         type: boolean
       Semi_Avalonia_DataGrid:
         description: 'Pack Semi.Avalonia.DataGrid'
-        default: false
+        default: true
         type: boolean
       Semi_Avalonia_TreeDataGrid:
         description: 'Pack Semi.Avalonia.TreeDataGrid'
@@ -25,6 +34,9 @@ on:
         type: boolean
   workflow_call:
     inputs:
+      Target:
+        type: string
+        default: NuGet
       Upload_to_NuGet:
         type: boolean
         default: false
@@ -39,11 +51,14 @@ on:
         default: true
       Semi_Avalonia_TreeDataGrid:
         type: boolean
-        default: true
-    secrets: {}
+        default: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
 
 jobs:
-  Pack_to_NuGet:
+  Pack:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -51,36 +66,53 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Pack Semi.Avalonia
-        if: ${{ inputs.Semi_Avalonia }}
-        run: dotnet pack src/Semi.Avalonia -o nugets
+      - name: Nightly version
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: echo "PACK_ARGS=/p:Version=${{ inputs.Version_Prefix }}-nightly-$(date +'%Y%m%d%H%M%S')" >> "$GITHUB_ENV"
 
-      - name: Pack Semi.Avalonia.ColorPicker
-        if: ${{ inputs.Semi_Avalonia_ColorPicker }}
-        run: dotnet pack src/Semi.Avalonia.ColorPicker -o nugets
-
-      - name: Pack Semi.Avalonia.DataGrid
-        if: ${{ inputs.Semi_Avalonia_DataGrid }}
-        run: dotnet pack src/Semi.Avalonia.DataGrid -o nugets
-
-      - name: Pack Semi.Avalonia.TreeDataGrid
-        if: ${{ inputs.Semi_Avalonia_TreeDataGrid }}
-        run: dotnet pack src/Semi.Avalonia.TreeDataGrid -o nugets
+      - name: Pack
+        env:
+          SEMI_AVALONIA: ${{ inputs.Semi_Avalonia }}
+          SEMI_AVALONIA_COLORPICKER: ${{ inputs.Semi_Avalonia_ColorPicker }}
+          SEMI_AVALONIA_DATAGRID: ${{ inputs.Semi_Avalonia_DataGrid }}
+          SEMI_AVALONIA_TREEDATAGRID: ${{ inputs.Semi_Avalonia_TreeDataGrid }}
+        run: |
+          set -eu
+          status=0
+          for entry in \
+            Semi.Avalonia:SEMI_AVALONIA \
+            Semi.Avalonia.ColorPicker:SEMI_AVALONIA_COLORPICKER \
+            Semi.Avalonia.DataGrid:SEMI_AVALONIA_DATAGRID \
+            Semi.Avalonia.TreeDataGrid:SEMI_AVALONIA_TREEDATAGRID; do
+            project="${entry%%:*}"
+            flag="${entry##*:}"
+            if [ "${!flag}" != true ]; then continue; fi
+            dotnet pack "src/$project" -o nugets ${PACK_ARGS:-} || status=1
+          done
+          exit $status
 
       - name: NuGet login (OIDC → temp API key)
         uses: NuGet/login@v1
         id: login
-        if: ${{ inputs.Upload_to_NuGet }}
+        if: ${{ inputs.Target == 'NuGet' && inputs.Upload_to_NuGet }}
         with:
           user: ${{ secrets.NUGET_USER }}
 
       - name: NuGet push
-        if: ${{ inputs.Upload_to_NuGet }}
+        if: ${{ inputs.Target == 'NuGet' && inputs.Upload_to_NuGet }}
         run: dotnet nuget push nugets/*.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Add Nightly NuGet Source
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: dotnet nuget add source ${{ secrets.IRIHI_NUGET_NIGHTLY_FEED }} -n irihi.tech -u ${{ secrets.IRIHI_NUGET_USERNAME }} -p ${{ secrets.IRIHI_NUGET_PASSWORD }} --store-password-in-clear-text
+
+      - name: Publish Nightly Package
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: dotnet nuget push "nugets/*.nupkg" --api-key ${{ secrets.IRIHI_NUGET_API_KEY }} --source irihi.tech --skip-duplicate
 
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: nugets
           path: nugets
-        if: always()
