@@ -17,7 +17,7 @@
     DrawerLayoutBehavior="{OnFormFactor Split, Mobile=Overlay}"
     DrawerBackground="{DynamicResource {x:Static semi:SemiTokens.ColorBackground1}}"
     DrawerLength="280"
-    IsOpen="True">
+    IsOpen="{OnFormFactor Desktop=True, Mobile=False}">
 
     <DrawerPage.DrawerHeader>
         <TextBox

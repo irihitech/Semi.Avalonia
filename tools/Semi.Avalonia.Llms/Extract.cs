@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Semi.Avalonia.Llms;
@@ -70,7 +70,7 @@ public sealed class Library
         var errors = new List<string>();
         var src = Path.Combine(root, "src", "Semi.Avalonia");
 
-        Version = Regex.Match(Read(Path.Combine(src, "Semi.Avalonia.csproj")), "<Version>([^<]+)</Version>") is { Success: true } m ? m.Groups[1].Value : "latest";
+        Version = Regex.Match(Read(Path.Combine(root, "src", "Version.props")), "<Version>([^<]+)</Version>") is { Success: true } m ? m.Groups[1].Value : "latest";
         AvaloniaVersion = Regex.Match(Read(Path.Combine(root, "Directory.Packages.props")), "<AvaloniaVersion>([^<]+)</AvaloniaVersion>") is { Success: true } a ? a.Groups[1].Value : "latest";
         Locales = Regex.Matches(Read(Path.Combine(src, "SemiTheme.axaml.cs")), @"new CultureInfo\(""([\w-]+)""\)")
                        .Select(x => x.Groups[1].Value).Distinct().OrderBy(x => x).ToArray();
