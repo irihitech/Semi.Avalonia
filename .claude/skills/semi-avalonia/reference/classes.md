@@ -35,7 +35,7 @@ Every control themed by Semi, with its style classes and ControlTheme variants, 
 - **ManagedFileChooser** ([page](https://irihitech.github.io/Semi.Avalonia/controls/ManagedFileChooser.md)): 2 override keys.
 - **Menu** ([page](https://irihitech.github.io/Semi.Avalonia/controls/Menu.md)): themes MenuScrollViewer, TopLevelMenuItem; 17 override keys.
 - **MenuFlyoutPresenter**: themes HorizontalMenuFlyoutPresenter.
-- **NavigationPage** ([page](https://irihitech.github.io/Semi.Avalonia/controls/NavigationPage.md)): classes Large; 2 override keys.
+- **NavigationPage** ([page](https://irihitech.github.io/Semi.Avalonia/controls/NavigationPage.md)): classes Large; 3 override keys.
 - **NotificationCard**: classes Light; 18 override keys.
 - **NumericUpDown** ([page](https://irihitech.github.io/Semi.Avalonia/controls/NumericUpDown.md)): classes Large, Small, Split.
 - **PathIcon** ([page](https://irihitech.github.io/Semi.Avalonia/controls/PathIcon.md)): classes Active, ExtraLarge, ExtraSmall, Large, Small; themes InnerPathIcon.
