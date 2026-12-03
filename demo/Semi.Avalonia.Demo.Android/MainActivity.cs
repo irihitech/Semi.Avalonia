@@ -5,7 +5,6 @@ using Avalonia.Android;
 namespace Semi.Avalonia.Demo.Android;
 
 [Activity(
-    Label = "Semi.Avalonia",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@mipmap/ic_launcher",
     MainLauncher = true,
