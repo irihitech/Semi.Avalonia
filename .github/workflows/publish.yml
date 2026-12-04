@@ -9,7 +9,7 @@ on:
         options: [all, win-x64, linux-x64, drm-linux-x64, osx, android-arm64]
         default: all
       mode:
-        description: 'Build mode (ignored for Android)'
+        description: 'Build mode (Android: ReadyToRun or NativeAOT)'
         type: choice
         options: [all, single-file, aot]
         default: all
@@ -26,8 +26,11 @@ on:
         description: 'Comma-separated artifact names chosen by `select` (Android excluded)'
         value: ${{ jobs.select.outputs.selected }}
       android:
-        description: 'Whether the Android job was selected'
+        description: 'Matrix of the Android packages chosen by `select`, empty when none'
         value: ${{ jobs.select.outputs.android }}
+      android-names:
+        description: 'Comma-separated Android artifact names chosen by `select`'
+        value: ${{ jobs.select.outputs.android-names }}
 
 # Not github.workflow: in a called workflow that is the caller's name, and the
 # jobs get cancelled when the group equals the caller's own.
@@ -52,7 +55,11 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       selected: ${{ steps.m.outputs.selected }}
+      # An empty matrix fails the run instead of skipping, so each matrix job is gated by a flag.
+      desktop: ${{ steps.m.outputs.desktop }}
       android: ${{ steps.m.outputs.android }}
+      android-any: ${{ steps.m.outputs.android-any }}
+      android-names: ${{ steps.m.outputs.android-names }}
       version: ${{ steps.m.outputs.version }}
     steps:
       - name: Checkout
@@ -96,24 +103,37 @@ jobs:
           emit osx-x64         "$DESKTOP" osx-x64     macos-latest   false
           emit osx-x64         "$DESKTOP" osx-x64     macos-latest   true
 
-          android=false
+          # One Android package per runtime; the suffix goes into the file name.
+          android=()
+          android_names=()
           if [ "$PLAT" = all ] || [ "$PLAT" = android-arm64 ]; then
-            if [ "$MODE" != aot ]; then android=true; fi
+            if [ "$MODE" != aot ]; then
+              android+=('{"suffix":""}')
+              android_names+=("$DEMO-android-arm64")
+            fi
+            if [ "$MODE" != single-file ]; then
+              android+=('{"suffix":"-aot"}')
+              android_names+=("$DEMO-android-arm64-aot")
+            fi
           fi
-          if [ "${#entries[@]}" -eq 0 ] && [ "$android" != true ]; then
+          if [ "${#entries[@]}" -eq 0 ] && [ "${#android[@]}" -eq 0 ]; then
             echo "::error::nothing to publish for platform=${PLAT} mode=${MODE}" >&2
             exit 1
           fi
           {
+            echo "desktop=$([ "${#entries[@]}" -gt 0 ] && echo true || echo false)"
             echo "matrix={\"include\":[$(IFS=,; echo "${entries[*]:-}")]}"
             echo "selected=$(IFS=,; echo "${names[*]:-}")"
-            echo "android=$android"
+            echo "android={\"include\":[$(IFS=,; echo "${android[*]:-}")]}"
+            echo "android-any=$([ "${#android[@]}" -gt 0 ] && echo true || echo false)"
+            echo "android-names=$(IFS=,; echo "${android_names[*]:-}")"
             echo "version=$VERSION"
           } >> "$GITHUB_OUTPUT"
 
   publish:
     needs: select
     name: publish (${{ matrix.job }})
+    if: needs.select.outputs.desktop == 'true'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
@@ -164,7 +184,10 @@ jobs:
   android-arm64:
     name: publish (android-arm64)
     needs: select
-    if: needs.select.outputs.android == 'true'
+    if: needs.select.outputs.android-any == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select.outputs.android) }}
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -172,15 +195,21 @@ jobs:
       - name: Install Android workload
         run: dotnet workload install android
       - name: Restore Dependencies
+        if: matrix.suffix != '-aot'
         run: dotnet restore ${{ env.ANDROID }}
       - name: Publish Android
+        if: matrix.suffix != '-aot'
         run: dotnet publish ${{ env.ANDROID }} -c Release -f net10.0-android --no-restore -o publish /p:RuntimeIdentifier=android-arm64
+      # NativeAOT pulls a different runtime pack, so it restores for itself.
+      - name: Publish Android (Native AOT)
+        if: matrix.suffix == '-aot'
+        run: dotnet publish ${{ env.ANDROID }} -c Release -f net10.0-android -r android-arm64 -o publish -p:PublishAot=true
       - name: Rename
         shell: bash
-        run: mv publish/*-Signed.apk "$DEMO-android-arm64.${{ needs.select.outputs.version }}.apk"
+        run: mv publish/*-Signed.apk "$DEMO-android-arm64${{ matrix.suffix }}.${{ needs.select.outputs.version }}.apk"
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: android-arm64
-          path: ${{ env.DEMO }}-android-arm64.${{ needs.select.outputs.version }}.apk
+          name: android-arm64${{ matrix.suffix }}
+          path: ${{ env.DEMO }}-android-arm64${{ matrix.suffix }}.${{ needs.select.outputs.version }}.apk
           if-no-files-found: error
