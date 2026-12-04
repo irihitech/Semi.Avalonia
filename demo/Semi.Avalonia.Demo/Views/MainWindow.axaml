@@ -7,12 +7,10 @@
     xmlns:vm="clr-namespace:Semi.Avalonia.Demo.ViewModels"
     xmlns:views="clr-namespace:Semi.Avalonia.Demo.Views"
     x:DataType="vm:MainViewModel"
+    d:DesignHeight="450" d:DesignWidth="800" mc:Ignorable="d"
     Title="{Binding AppTitle^}"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
     ExtendClientAreaToDecorationsHint="True"
-    Icon="/Assets/semi.ico"
-    mc:Ignorable="d">
+    Icon="{DynamicResource DemoAppIcon}">
     <Panel Margin="{Binding $parent[Window].WindowDecorationMargin}">
         <views:MainView />
     </Panel>
