@@ -94,17 +94,14 @@ jobs:
       - name: Check for missing artifacts
         env:
           SELECTED: ${{ needs.publish.outputs.selected }}
-          ANDROID: ${{ needs.publish.outputs.android }}
+          ANDROID: ${{ needs.publish.outputs.android-names }}
         run: |
           set -euo pipefail
           {
             echo '| Artifact | Status |'
             echo '| --- | --- |'
             echo "| NuGet packages | $(ls dist/*.nupkg >/dev/null 2>&1 && echo ok || echo MISSING) |"
-            if [ "$ANDROID" = true ]; then
-              echo "| android-arm64 | $(ls dist/*.apk >/dev/null 2>&1 && echo ok || echo MISSING) |"
-            fi
-            for name in ${SELECTED//,/ }; do
+            for name in ${SELECTED//,/ } ${ANDROID//,/ }; do
               if ls dist/"$name".* >/dev/null 2>&1; then status=ok; else status=MISSING; fi
               echo "| $name | $status |"
             done
