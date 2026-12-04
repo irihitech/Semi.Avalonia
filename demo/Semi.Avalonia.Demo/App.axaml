@@ -17,6 +17,16 @@
     </Application.Styles>
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <WindowIcon x:Key="DemoAppIcon">/Assets/semi.ico</WindowIcon>
+                    <WindowIcon x:Key="DemoAppIcon2">/Assets/semi-template.ico</WindowIcon>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <WindowIcon x:Key="DemoAppIcon">/Assets/semi-dark.ico</WindowIcon>
+                    <WindowIcon x:Key="DemoAppIcon2">/Assets/semi-template.ico</WindowIcon>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Themes/_index.axaml" />
             </ResourceDictionary.MergedDictionaries>
@@ -42,8 +52,8 @@
     <TrayIcon.Icons>
         <TrayIcons>
             <TrayIcon
-                Icon="{OnPlatform Default=/Assets/semi.ico, macOS=/Assets/semi-template.ico}"
                 MacOSProperties.IsTemplateIcon="true"
+                Icon="{OnPlatform Default={DynamicResource DemoAppIcon}, macOS={DynamicResource DemoAppIcon2}}"
                 Command="{Binding ActivateCommand}"
                 ToolTipText="Semi Avalonia Demo">
                 <TrayIcon.Menu>
