@@ -26,6 +26,7 @@
 
   - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />`
   - 高对比度：`{x:Static semi:HighContrastKeys.ColorHighlight}`
+  - 预设里 8 个原始颜色的 key（`WindowColor`、`HighlightColor` 等）没有 `Semi` 前缀，是历史遗留的公开 key，不改名；它们的成员名就是 key 本身：`HighContrastKeys.WindowColor`。
 - 图标同理，用 `Semi.Avalonia.Icons` 命名空间下的 `IconKeys`，成员名是 key 去掉 `SemiIcon` 前缀：
   - `<StaticResource x:Key="MenuCheckGlyph" ResourceKey="{x:Static semi:IconKeys.Tick}" />`
   - `<PathIcon Data="{StaticResource {x:Static semi:IconKeys.Close}}" />`

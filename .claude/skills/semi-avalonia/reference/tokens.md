@@ -556,7 +556,7 @@ Icon geometry keys with their `IconKeys` member, used as `{StaticResource {x:Sta
 | `SemiAIGeneral8` | `PaletteKeys.AIGeneral8` | Brush | gradient |  |
 | `SemiAIGeneral9` | `PaletteKeys.AIGeneral9` | Brush | gradient |  |
 
-## HighContrast
+## Brushes
 
 | Resource key | HighContrastKeys member | Type | Value | Description (zh) |
 |---|---|---|---|---|
@@ -568,6 +568,19 @@ Icon geometry keys with their `IconKeys` member, used as `{StaticResource {x:Sta
 | `SemiColorHighlight` | `HighContrastKeys.ColorHighlight` | Brush | high-contrast presets, e.g. #8EE3F0 |  |
 | `SemiColorButtonText` | `HighContrastKeys.ColorButtonText` | Brush | high-contrast presets only, e.g. #FFFFFF |  |
 | `SemiColorButtonFace` | `HighContrastKeys.ColorButtonFace` | Brush | high-contrast presets only, e.g. #202020 |  |
+
+## Colors
+
+| Resource key | HighContrastKeys member | Type | Value | Description (zh) |
+|---|---|---|---|---|
+| `WindowColor` | `HighContrastKeys.WindowColor` | Color | high-contrast presets only, e.g. #202020 |  |
+| `WindowTextColor` | `HighContrastKeys.WindowTextColor` | Color | high-contrast presets only, e.g. #FFFFFF |  |
+| `HotlightColor` | `HighContrastKeys.HotlightColor` | Color | high-contrast presets only, e.g. #75E9FC |  |
+| `GrayTextColor` | `HighContrastKeys.GrayTextColor` | Color | high-contrast presets only, e.g. #A6A6A6 |  |
+| `HighlightTextColor` | `HighContrastKeys.HighlightTextColor` | Color | high-contrast presets only, e.g. #263B50 |  |
+| `HighlightColor` | `HighContrastKeys.HighlightColor` | Color | high-contrast presets only, e.g. #8EE3F0 |  |
+| `ButtonTextColor` | `HighContrastKeys.ButtonTextColor` | Color | high-contrast presets only, e.g. #FFFFFF |  |
+| `ButtonFaceColor` | `HighContrastKeys.ButtonFaceColor` | Color | high-contrast presets only, e.g. #202020 |  |
 
 ## Palette colors
 

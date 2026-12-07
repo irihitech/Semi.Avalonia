@@ -276,7 +276,7 @@ public sealed class Library
             foreach (var key in iconKeys.Where(k => tokens.All(t => t.Class != IconClass || t.Key != k)))
                 errors.Add($"Icons/*.axaml define '{key}' with no {IconClass} constant.");
             foreach (var entry in presets.SelectMany(p => p.Entries.Select(e => (Preset: p.Name, Key: e.Key)))
-                                         .Where(x => x.Key.StartsWith("Semi", StringComparison.Ordinal) && tokens.All(t => t.Class != HighContrastTokenClass || t.Key != x.Key)))
+                                         .Where(x => tokens.All(t => t.Class != HighContrastTokenClass || t.Key != x.Key)))
                 errors.Add($"High-contrast preset '{entry.Preset}' defines '{entry.Key}' with no {HighContrastTokenClass} constant.");
         }
         else

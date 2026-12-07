@@ -2,20 +2,20 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="https://irihi.tech/semi">
-    <Color x:Key="WindowColor">#FFFAEF</Color>
-    <Color x:Key="WindowTextColor">#3D3D3D</Color>
-    <Color x:Key="HotlightColor">#1C5E75</Color>
-    <Color x:Key="GrayTextColor">#676767</Color>
-    <Color x:Key="HighlightTextColor">#FFF5E3</Color>
-    <Color x:Key="HighlightColor">#903909</Color>
-    <Color x:Key="ButtonTextColor">#202020</Color>
-    <Color x:Key="ButtonFaceColor">#FFFAEF</Color>
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorWindow}" Color="{StaticResource WindowColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorWindowText}" Color="{StaticResource WindowTextColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHotlight}" Color="{StaticResource HotlightColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorGrayText}" Color="{StaticResource GrayTextColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHighlightText}" Color="{StaticResource HighlightTextColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHighlight}" Color="{StaticResource HighlightColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorButtonText}" Color="{StaticResource ButtonTextColor}" />
-    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorButtonFace}" Color="{StaticResource ButtonFaceColor}" />
+    <Color x:Key="{x:Static semi:HighContrastKeys.WindowColor}">#FFFAEF</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.WindowTextColor}">#3D3D3D</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.HotlightColor}">#1C5E75</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.GrayTextColor}">#676767</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.HighlightTextColor}">#FFF5E3</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.HighlightColor}">#903909</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.ButtonTextColor}">#202020</Color>
+    <Color x:Key="{x:Static semi:HighContrastKeys.ButtonFaceColor}">#FFFAEF</Color>
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorWindow}" Color="{StaticResource {x:Static semi:HighContrastKeys.WindowColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorWindowText}" Color="{StaticResource {x:Static semi:HighContrastKeys.WindowTextColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHotlight}" Color="{StaticResource {x:Static semi:HighContrastKeys.HotlightColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorGrayText}" Color="{StaticResource {x:Static semi:HighContrastKeys.GrayTextColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHighlightText}" Color="{StaticResource {x:Static semi:HighContrastKeys.HighlightTextColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorHighlight}" Color="{StaticResource {x:Static semi:HighContrastKeys.HighlightColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorButtonText}" Color="{StaticResource {x:Static semi:HighContrastKeys.ButtonTextColor}}" />
+    <SolidColorBrush x:Key="{x:Static semi:HighContrastKeys.ColorButtonFace}" Color="{StaticResource {x:Static semi:HighContrastKeys.ButtonFaceColor}}" />
 </ResourceDictionary>
