@@ -22,7 +22,7 @@ Semi task:
 
 **Style.** `Classes="Primary"` and `Theme="{DynamicResource SolidButton}"`. Class names are case-insensitive and combine. The full catalog is in [reference/classes.md](reference/classes.md); per-control detail and demo XAML live at https://irihitech.github.io/Semi.Avalonia/controls/<name>.md.
 
-**Customize.** Override `Semi*` resource keys (app-wide in App.xaml, per-subtree in a control's Resources). In code-behind prefer `{DynamicResource {x:Static semi:VariableKeys.ColorPrimary}}` — a mistyped member is a build error, a mistyped string is not. All keys with values: [reference/tokens.md](reference/tokens.md). Patterns and troubleshooting: [reference/customization.md](reference/customization.md).
+**Customize.** Override `Semi*` resource keys (app-wide in App.xaml, per-subtree in a control's Resources). In code-behind prefer `{DynamicResource {x:Static semi:PaletteKeys.ColorPrimary}}` — a mistyped member is a build error, a mistyped string is not. All keys with values: [reference/tokens.md](reference/tokens.md). Patterns and troubleshooting: [reference/customization.md](reference/customization.md).
 
 ## Core rules
 

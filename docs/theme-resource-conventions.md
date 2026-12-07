@@ -16,8 +16,15 @@
 
 ## 2. Static token 写法
 
-- 引用 L1 一律用常量类 + `x:Static`，由编译器检查成员名：
-  - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:VariableKeys.ColorPrimary}" />`
+- 引用 L1 一律用 key 类 + `x:Static`，由编译器检查成员名。key 都在 `Semi.Avalonia.Tokens` 命名空间，XAML 里统一用 `xmlns:semi="https://irihi.tech/semi"`；成员名规则是 key = `"Semi" + 成员名`：
+
+  | 类 | 对应的文件 | 内容 |
+  | --- | --- | --- |
+  | `VariableKeys` | `Tokens/Variables.axaml` | 尺寸、描边、间距、字体 |
+  | `PaletteKeys` | `Tokens/Palette/{Light,Dark}.axaml` | 颜色、画刷、阴影 |
+  | `HighContrastKeys` | `Tokens/HighContrast/*.axaml` | 高对比度预设的系统颜色 |
+
+  - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />`
   - 高对比度：`{x:Static semi:HighContrastKeys.ColorHighlight}`
 - **禁止**字符串 key 引用 L1（`ResourceKey="SemiColorPrimary"`、`{DynamicResource SemiColorPrimary}`）。
 - 图标几何等没有常量的资源，允许字符串 key（`SemiIconClose`）。

@@ -37,8 +37,10 @@ public sealed record HighContrastPreset(string Name, IReadOnlyList<PresetEntry> 
 /// </summary>
 public sealed class Library
 {
-    /// <summary>The class of the constants for <c>Variables.axaml</c> and the Light/Dark palettes.</summary>
+    /// <summary>The class of the constants for the keys <c>Variables.axaml</c> defines.</summary>
     public const string TokenClass = "VariableKeys";
+    /// <summary>The class of the constants for the keys the Light and Dark palettes define.</summary>
+    public const string PaletteTokenClass = "PaletteKeys";
     /// <summary>The class of the constants for the keys the high-contrast preset palettes define.</summary>
     public const string HighContrastTokenClass = "HighContrastKeys";
     /// <summary>The group the preset-only keys are documented under, with or without a constant.</summary>
@@ -83,6 +85,7 @@ public sealed class Library
         foreach (var (name, path, group) in new[]
                  {
                      (TokenClass, constantsPath, "Misc"),
+                     (PaletteTokenClass, Path.Combine(src, "Tokens", PaletteTokenClass + ".cs"), "Misc"),
                      (HighContrastTokenClass, Path.Combine(src, "Tokens", "HighContrast", HighContrastTokenClass + ".cs"), HighContrastGroup),
                  })
         {
@@ -213,7 +216,7 @@ public sealed class Library
                       .Where(f => !Path.GetRelativePath(src, f).Split(Path.DirectorySeparatorChar).Any(p => p is "bin" or "obj"));
         var declared = tokens.Select(t => $"{t.Class}.{t.Member}").ToHashSet(StringComparer.Ordinal);
         var tokenClasses = Sources("*.cs").Select(Read).SelectMany(text => Regex.Matches(text, @"class\s+(\w+)[^{}]*\{[^{}]*?const string"))
-                             .Select(x => x.Groups[1].Value).Append(TokenClass).Append(HighContrastTokenClass).ToHashSet(StringComparer.Ordinal);
+                             .Select(x => x.Groups[1].Value).Append(TokenClass).Append(PaletteTokenClass).Append(HighContrastTokenClass).ToHashSet(StringComparer.Ordinal);
         var undeclared = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         foreach (var file in Sources("*.axaml"))
         {
@@ -231,37 +234,34 @@ public sealed class Library
             errors.Add($"'{reference}' is declared by no token class; referenced by {files.Count} file(s), e.g. {files[0]}.");
 
         // 6. Constants and definitions must agree exactly, each class with the files that define its keys:
-        //    VariableKeys with Variables.axaml and the Light palette, HighContrastKeys with the presets. A key both
-        //    define (SemiColorHighlight) is a constant of both classes — no blind spots.
-        var defined = variables.Keys.ToHashSet(StringComparer.Ordinal);
-        defined.UnionWith(light.Keys);
+        //    VariableKeys with Variables.axaml, PaletteKeys with the Light palette, HighContrastKeys with the presets.
+        //    A key the palettes and the presets both define (SemiColorHighlight) is a constant of both classes.
         var presetKeys = presets.SelectMany(p => p.Entries).Select(e => e.Key).ToHashSet(StringComparer.Ordinal);
         foreach (var token in tokens)
         {
-            var isHighContrast = token.Class == HighContrastTokenClass;
-            if (isHighContrast && !presetKeys.Contains(token.Key))
+            string? owner = token.Class switch
             {
-                errors.Add($"{HighContrastTokenClass}.{token.Member} = '{token.Key}' is not defined by a high-contrast preset.");
-            }
-            else if (!isHighContrast && !defined.Contains(token.Key))
-            {
-                errors.Add($"{TokenClass}.{token.Member} = '{token.Key}' is not defined in Variables.axaml or Palette/Light.axaml"
+                var cls when cls == HighContrastTokenClass && !presetKeys.Contains(token.Key) => HighContrastTokenClass,
+                var cls when cls == TokenClass && !variables.ContainsKey(token.Key) => TokenClass,
+                var cls when cls == PaletteTokenClass && !light.ContainsKey(token.Key) => PaletteTokenClass,
+                _ => null,
+            };
+            if (owner is not null)
+                errors.Add($"{owner}.{token.Member} = '{token.Key}' is not defined by the files that class mirrors"
                            + (presetKeys.Contains(token.Key) ? $" — keys only the presets define belong in {HighContrastTokenClass}." : "."));
-            }
         }
         if (HasConstants)
         {
             foreach (var key in variables.Keys.Where(k => tokens.All(t => t.Class != TokenClass || t.Key != k)))
                 errors.Add($"Variables.axaml defines '{key}' with no {TokenClass} constant.");
+            foreach (var key in light.Keys.Where(k => tokens.All(t => t.Class != PaletteTokenClass || t.Key != k)))
+                errors.Add($"Palette/Light.axaml defines '{key}' with no {PaletteTokenClass} constant.");
             foreach (var entry in presets.SelectMany(p => p.Entries.Select(e => (Preset: p.Name, Key: e.Key)))
                                          .Where(x => x.Key.StartsWith("Semi", StringComparison.Ordinal) && tokens.All(t => t.Class != HighContrastTokenClass || t.Key != x.Key)))
                 errors.Add($"High-contrast preset '{entry.Preset}' defines '{entry.Key}' with no {HighContrastTokenClass} constant.");
-            var brushKeys = brushes.Select(b => b.Key).ToHashSet(StringComparer.Ordinal);
-            foreach (var key in brushKeys.Where(k => tokens.All(t => t.Key != k)))
-                warnings.Add($"Palette brush '{key}' has no VariableKeys constant (agents must use the string literal).");
         }
         else
-            warnings.Add("VariableKeys.cs not found — documenting keys as string literals (pre-static-token sources).");
+            warnings.Add($"{TokenClass}.cs not found — documenting keys as string literals (pre-static-key sources).");
 
         // 7. Layering (docs/theme-resource-conventions.md): every index lists exactly the files of its folder in
         //    name order, a key lives in either Shared or the variants, the control layer never names an L1 key and
@@ -299,7 +299,7 @@ public sealed class Library
             if (variants.Any(v => v.Any(shared.Contains)))
                 errors.Add($"Themes/{path} defines keys that a theme variant defines as well.");
         }
-        var tokenKeys = defined.Union(presetKeys).ToHashSet(StringComparer.Ordinal);
+        var tokenKeys = variables.Keys.Concat(light.Keys).Concat(presetKeys).ToHashSet(StringComparer.Ordinal);
         foreach (var file in Sources("*.axaml").Where(f => !Path.GetRelativePath(src, f).StartsWith("Themes", StringComparison.OrdinalIgnoreCase)
                                                           && !Path.GetRelativePath(src, f).StartsWith("Tokens", StringComparison.OrdinalIgnoreCase)))
         {
