@@ -30,7 +30,7 @@ public sealed record HighContrastPreset(string Name, IReadOnlyList<PresetEntry> 
 
 /// <summary>
 /// Everything the site is built from, extracted from the repository's own sources:
-/// <c>SemiTokens.cs</c>, <c>Tokens/HighContrast/HighContrastTokens.cs</c>, <c>Tokens/Variables.axaml</c>, <c>Tokens/Palette/*.axaml</c>,
+/// <c>VariableKeys.cs</c>, <c>Tokens/HighContrast/HighContrastKeys.cs</c>, <c>Tokens/Variables.axaml</c>, <c>Tokens/Palette/*.axaml</c>,
 /// <c>Controls/*.axaml</c> (selectors and ControlTheme keys), <c>Themes/{Light,Dark,HighContrast}/*.axaml</c>
 /// (override keys) and the demo pages. Collects consistency errors instead of throwing;
 /// the program refuses to write any file when <see cref="Errors"/> is not empty.
@@ -38,9 +38,9 @@ public sealed record HighContrastPreset(string Name, IReadOnlyList<PresetEntry> 
 public sealed class Library
 {
     /// <summary>The class of the constants for <c>Variables.axaml</c> and the Light/Dark palettes.</summary>
-    public const string TokenClass = "SemiTokens";
+    public const string TokenClass = "VariableKeys";
     /// <summary>The class of the constants for the keys the high-contrast preset palettes define.</summary>
-    public const string HighContrastTokenClass = "HighContrastTokens";
+    public const string HighContrastTokenClass = "HighContrastKeys";
     /// <summary>The group the preset-only keys are documented under, with or without a constant.</summary>
     public const string HighContrastGroup = "HighContrast";
 
@@ -58,11 +58,11 @@ public sealed class Library
     public IReadOnlyList<ControlInfo> Controls { get; }
     public IReadOnlyList<string> Warnings { get; }
     public IReadOnlyList<string> Errors { get; }
-    /// <summary>Whether <c>SemiTokens.cs</c> exists: with constants the pages teach the <c>x:Static</c> form and the
+    /// <summary>Whether <c>VariableKeys.cs</c> exists: with constants the pages teach the <c>x:Static</c> form and the
     /// constant/definition parity is enforced; without them (pre-static-token sources) keys are documented as literals.</summary>
     public bool HasConstants { get; }
     /// <summary>Whether <see cref="HighContrastTokenClass"/> declares constants; without it the pages only name <see cref="TokenClass"/>.</summary>
-    public bool HasHighContrastTokens { get; }
+    public bool HasHighContrastKeys { get; }
 
     public Library(string root)
     {
@@ -76,9 +76,9 @@ public sealed class Library
                        .Select(x => x.Groups[1].Value).Distinct().OrderBy(x => x).ToArray();
 
         // 1. Token constants, with their #region as the group (a class without regions is a single group). Sources
-        //    without SemiTokens.cs use literal keys only.
+        //    without VariableKeys.cs use literal keys only.
         var tokens = new List<Token>();
-        var constantsPath = Path.Combine(src, "Tokens", "SemiTokens.cs");
+        var constantsPath = Path.Combine(src, "Tokens", "VariableKeys.cs");
         HasConstants = File.Exists(constantsPath);
         foreach (var (name, path, group) in new[]
                  {
@@ -95,7 +95,7 @@ public sealed class Library
                     tokens.Add(new Token(name, region, t.Groups[1].Value, t.Groups[2].Value));
             }
         }
-        HasHighContrastTokens = tokens.Any(t => t.Class == HighContrastTokenClass);
+        HasHighContrastKeys = tokens.Any(t => t.Class == HighContrastTokenClass);
 
         // 2. Variables.axaml definitions: element type, key (literal or x:Static Class.Member), value, trailing comment.
         var variables = new Dictionary<string, TokenValue>(StringComparer.Ordinal);
@@ -231,7 +231,7 @@ public sealed class Library
             errors.Add($"'{reference}' is declared by no token class; referenced by {files.Count} file(s), e.g. {files[0]}.");
 
         // 6. Constants and definitions must agree exactly, each class with the files that define its keys:
-        //    SemiTokens with Variables.axaml and the Light palette, HighContrastTokens with the presets. A key both
+        //    VariableKeys with Variables.axaml and the Light palette, HighContrastKeys with the presets. A key both
         //    define (SemiColorHighlight) is a constant of both classes — no blind spots.
         var defined = variables.Keys.ToHashSet(StringComparer.Ordinal);
         defined.UnionWith(light.Keys);
@@ -258,10 +258,10 @@ public sealed class Library
                 errors.Add($"High-contrast preset '{entry.Preset}' defines '{entry.Key}' with no {HighContrastTokenClass} constant.");
             var brushKeys = brushes.Select(b => b.Key).ToHashSet(StringComparer.Ordinal);
             foreach (var key in brushKeys.Where(k => tokens.All(t => t.Key != k)))
-                warnings.Add($"Palette brush '{key}' has no SemiTokens constant (agents must use the string literal).");
+                warnings.Add($"Palette brush '{key}' has no VariableKeys constant (agents must use the string literal).");
         }
         else
-            warnings.Add("SemiTokens.cs not found — documenting keys as string literals (pre-static-token sources).");
+            warnings.Add("VariableKeys.cs not found — documenting keys as string literals (pre-static-token sources).");
 
         // 7. Layering (docs/theme-resource-conventions.md): every index lists exactly the files of its folder in
         //    name order, a key lives in either Shared or the variants, the control layer never names an L1 key and

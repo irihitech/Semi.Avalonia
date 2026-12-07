@@ -33,20 +33,20 @@ public static class Pages
             ["preset-list"] = string.Join(", ", lib.HighContrastPresets.Select(p => p.Name)),
             ["skill-name"] = SkillName,
             ["controls-index"] = IndexOf(lib, baseUrl),
-            // The x:Static form only exists in sources that have SemiTokens; without it keys are plain literals.
+            // The x:Static form only exists in sources that have VariableKeys; without it keys are plain literals.
             ["static-form"] = lib.HasConstants
-                ? ", or `{DynamicResource {x:Static semi:SemiTokens.ColorPrimary}}` which fails at build time when mistyped"
+                ? ", or `{DynamicResource {x:Static semi:VariableKeys.ColorPrimary}}` which fails at build time when mistyped"
                 : "",
             ["new-key-rule"] = lib.HasConstants
-                ? "A new global key must be added to `SemiTokens` and all palette files."
-                  + (lib.HasHighContrastTokens ? $" A key a high-contrast preset defines goes in `{Library.HighContrastTokenClass}` and every preset." : "")
+                ? "A new global key must be added to `VariableKeys` and all palette files."
+                  + (lib.HasHighContrastKeys ? $" A key a high-contrast preset defines goes in `{Library.HighContrastTokenClass}` and every preset." : "")
                 : "A new global key must be defined in `Variables.axaml` or in both palette files.",
             ["code-behind-tip"] = lib.HasConstants
-                ? "In code-behind prefer `{DynamicResource {x:Static semi:SemiTokens.ColorPrimary}}` — a mistyped member is a build error, a mistyped string is not."
+                ? "In code-behind prefer `{DynamicResource {x:Static semi:VariableKeys.ColorPrimary}}` — a mistyped member is a build error, a mistyped string is not."
                 : "Keys are string literals, so copy them exactly — a mistyped key fails silently.",
             ["invented-failure"] = lib.HasConstants ? "fails silently (classes) or at build time (x:Static)" : "fails silently",
             ["key-or-member"] = lib.HasConstants
-                ? "a `Semi*` key or " + (lib.HasHighContrastTokens ? $"a `SemiTokens`/`{Library.HighContrastTokenClass}` member" : "a `SemiTokens` member")
+                ? "a `Semi*` key or " + (lib.HasHighContrastKeys ? $"a `VariableKeys`/`{Library.HighContrastTokenClass}` member" : "a `VariableKeys` member")
                 : "a `Semi*` key",
         };
 
@@ -119,8 +119,8 @@ public static class Pages
         var text = new StringBuilder($"# Semi.Avalonia tokens\n\nEvery resource key of the theme, extracted from the sources of version {lib.Version}. ");
         if (lib.HasConstants)
         {
-            text.Append("Use the key with `DynamicResource`, or the `SemiTokens` member with `x:Static` — a mistyped member fails at build time.\n\n"
-                + "```xml\n<Border Background=\"{DynamicResource SemiColorPrimary}\" />\n<Border Background=\"{DynamicResource {x:Static semi:SemiTokens.ColorPrimary}}\" />\n```\n\n");
+            text.Append("Use the key with `DynamicResource`, or the `VariableKeys` member with `x:Static` — a mistyped member fails at build time.\n\n"
+                + "```xml\n<Border Background=\"{DynamicResource SemiColorPrimary}\" />\n<Border Background=\"{DynamicResource {x:Static semi:VariableKeys.ColorPrimary}}\" />\n```\n\n");
             foreach (var group in lib.Tokens.GroupBy(t => (t.Class, t.Region)))
             {
                 text.Append($"\n## {group.Key.Region}\n\n| Resource key | {group.Key.Class} member | Type | Value | Description (zh) |\n|---|---|---|---|---|\n");
