@@ -2,6 +2,7 @@
     Theme="{StaticResource ScrollPage}"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:controls="using:Semi.Avalonia.Demo.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:languageManager="clr-namespace:Semi.Avalonia.Demo"
@@ -21,7 +22,7 @@
             <controls:SettingsCard
                 Content="{Binding ThemeHeader^}"
                 Description="{Binding ThemeDescription^}"
-                Icon="{DynamicResource SemiIconContrast}">
+                Icon="{DynamicResource {x:Static semi:IconKeys.Contrast}}">
                 <controls:SettingsCard.RightContent>
                     <ComboBox
                         Width="160"
@@ -39,7 +40,7 @@
             <controls:SettingsCard
                 Content="{Binding LanguageHeader^}"
                 Description="{Binding LanguageDescription^}"
-                Icon="{DynamicResource SemiIconLanguage}">
+                Icon="{DynamicResource {x:Static semi:IconKeys.Language}}">
                 <controls:SettingsCard.RightContent>
                     <lingua:CulturePicker
                         Width="160"

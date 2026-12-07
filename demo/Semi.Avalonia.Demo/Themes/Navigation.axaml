@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:controls="using:Semi.Avalonia.Demo.Controls">
 
     <ControlTheme x:Key="{x:Type controls:NavItem}" TargetType="controls:NavItem">
@@ -68,7 +69,7 @@
                             DockPanel.Dock="Right"
                             Theme="{DynamicResource InnerPathIcon}"
                             VerticalAlignment="Center"
-                            Data="{StaticResource SemiIconChevronDown}"
+                            Data="{StaticResource {x:Static semi:IconKeys.ChevronDown}}"
                             Foreground="{DynamicResource SemiColorText2}"
                             RenderTransform="rotate(-90deg)">
                             <PathIcon.Transitions>

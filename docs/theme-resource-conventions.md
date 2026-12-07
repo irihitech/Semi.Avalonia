@@ -26,8 +26,10 @@
 
   - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />`
   - 高对比度：`{x:Static semi:HighContrastKeys.ColorHighlight}`
-- **禁止**字符串 key 引用 L1（`ResourceKey="SemiColorPrimary"`、`{DynamicResource SemiColorPrimary}`）。
-- 图标几何等没有常量的资源，允许字符串 key（`SemiIconClose`）。
+- 图标同理，用 `Semi.Avalonia.Icons` 命名空间下的 `IconKeys`，成员名是 key 去掉 `SemiIcon` 前缀：
+  - `<StaticResource x:Key="MenuCheckGlyph" ResourceKey="{x:Static semi:IconKeys.Tick}" />`
+  - `<PathIcon Data="{StaticResource {x:Static semi:IconKeys.Close}}" />`
+- **禁止**字符串 key 引用 L1（`ResourceKey="SemiColorPrimary"`、`{DynamicResource SemiColorPrimary}`、`{StaticResource SemiIconClose}`）。
 - L2 的 key 名本身用普通字符串 `x:Key`，保持可被使用方按名覆盖。
 - 外层 `StaticResource` / `DynamicResource` 的查找行为不变：颜色随主题切换的用 `DynamicResource`，且定义必须放在变体字典里（见第 3 节）。
 

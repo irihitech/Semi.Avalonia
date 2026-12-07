@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base">
 
     <Design.PreviewWith>
@@ -28,18 +29,18 @@
                     DefaultLabelPosition="{Binding #lc.SelectedValue}"
                     IsDynamicOverflowEnabled="{Binding #idfe.IsChecked}"
                     Width="{Binding #ws.Value}">
-                    <CommandBarButton Label="New" Icon="{DynamicResource SemiIconPlus}" />
-                    <CommandBarButton Label="Save" Icon="{DynamicResource SemiIconSave}" />
+                    <CommandBarButton Label="New" Icon="{DynamicResource {x:Static semi:IconKeys.Plus}}" />
+                    <CommandBarButton Label="Save" Icon="{DynamicResource {x:Static semi:IconKeys.Save}}" />
                     <CommandBarSeparator />
-                    <CommandBarToggleButton Label="Bold" Icon="{DynamicResource SemiIconBold}" />
-                    <CommandBarToggleButton Label="Italic" Icon="{DynamicResource SemiIconItalic}" />
-                    <CommandBarToggleButton IsEnabled="False" IsChecked="True" Label="Underline" Icon="{DynamicResource SemiIconUnderline}" />
+                    <CommandBarToggleButton Label="Bold" Icon="{DynamicResource {x:Static semi:IconKeys.Bold}}" />
+                    <CommandBarToggleButton Label="Italic" Icon="{DynamicResource {x:Static semi:IconKeys.Italic}}" />
+                    <CommandBarToggleButton IsEnabled="False" IsChecked="True" Label="Underline" Icon="{DynamicResource {x:Static semi:IconKeys.Underline}}" />
                     <CommandBarSeparator />
-                    <CommandBarButton Label="Share" Icon="{DynamicResource SemiIconShare}" />
-                    <CommandBarButton Label="Export" Icon="{DynamicResource SemiIconExport}" />
-                    <CommandBarButton Label="Print" Icon="{DynamicResource SemiIconPrint}" />
+                    <CommandBarButton Label="Share" Icon="{DynamicResource {x:Static semi:IconKeys.Share}}" />
+                    <CommandBarButton Label="Export" Icon="{DynamicResource {x:Static semi:IconKeys.Export}}" />
+                    <CommandBarButton Label="Print" Icon="{DynamicResource {x:Static semi:IconKeys.Print}}" />
                     <CommandBarSeparator />
-                    <CommandBarButton Label="Delete" Icon="{DynamicResource SemiIconDelete}" />
+                    <CommandBarButton Label="Delete" Icon="{DynamicResource {x:Static semi:IconKeys.Delete}}" />
                 </CommandBar>
             </StackPanel>
         </GroupBox>

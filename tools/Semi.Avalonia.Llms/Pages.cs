@@ -121,7 +121,16 @@ public static class Pages
         {
             text.Append($"Use the key with `DynamicResource`, or the member of the key class that mirrors its file with `x:Static` (`{Library.TokenClass}`, `{Library.PaletteTokenClass}`, `{Library.HighContrastTokenClass}`) — a mistyped member fails at build time.\n\n"
                 + "```xml\n<Border Background=\"{DynamicResource SemiColorPrimary}\" />\n<Border Background=\"{DynamicResource {x:Static semi:PaletteKeys.ColorPrimary}}\" />\n```\n\n");
-            foreach (var group in lib.Tokens.GroupBy(t => (t.Class, t.Region)))
+            var icons = lib.Tokens.Where(t => t.Class == Library.IconClass).ToArray();
+            if (icons.Length > 0)
+            {
+                // Icons have no value to tabulate; the member names are the useful fact.
+                text.Append($"## Icons\n\nIcon geometry keys with their `{Library.IconClass}` member, used as `{{StaticResource {{x:Static semi:{Library.IconClass}.Close}}}}`.\n\n");
+                foreach (var group in icons.GroupBy(t => t.Region))
+                    text.Append($"- {group.Key}: {string.Join(", ", group.Select(t => $"`{t.Member}`"))}\n");
+                text.Append('\n');
+            }
+            foreach (var group in lib.Tokens.Where(t => t.Class != Library.IconClass).GroupBy(t => (t.Class, t.Region)))
             {
                 text.Append($"\n## {group.Key.Region}\n\n| Resource key | {group.Key.Class} member | Type | Value | Description (zh) |\n|---|---|---|---|---|\n");
                 foreach (var token in group)

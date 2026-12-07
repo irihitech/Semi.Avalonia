@@ -45,6 +45,8 @@ public sealed class Library
     public const string HighContrastTokenClass = "HighContrastKeys";
     /// <summary>The group the preset-only keys are documented under, with or without a constant.</summary>
     public const string HighContrastGroup = "HighContrast";
+    /// <summary>The class of the constants for the keys the icon geometry files define.</summary>
+    public const string IconClass = "IconKeys";
 
     public string Version { get; }
     /// <summary>The Avalonia version the theme targets, from <c>Directory.Packages.props</c>.</summary>
@@ -87,6 +89,7 @@ public sealed class Library
                      (TokenClass, constantsPath, "Misc"),
                      (PaletteTokenClass, Path.Combine(src, "Tokens", PaletteTokenClass + ".cs"), "Misc"),
                      (HighContrastTokenClass, Path.Combine(src, "Tokens", "HighContrast", HighContrastTokenClass + ".cs"), HighContrastGroup),
+                     (IconClass, Path.Combine(src, "Icons", IconClass + ".cs"), "Icons"),
                  })
         {
             if (!File.Exists(path)) continue;
@@ -234,8 +237,21 @@ public sealed class Library
             errors.Add($"'{reference}' is declared by no token class; referenced by {files.Count} file(s), e.g. {files[0]}.");
 
         // 6. Constants and definitions must agree exactly, each class with the files that define its keys:
-        //    VariableKeys with Variables.axaml, PaletteKeys with the Light palette, HighContrastKeys with the presets.
-        //    A key the palettes and the presets both define (SemiColorHighlight) is a constant of both classes.
+        //    VariableKeys with Variables.axaml, PaletteKeys with the Light palette, HighContrastKeys with the presets,
+        //    IconKeys with the icon geometry files. A key the palettes and the presets both define (SemiColorHighlight)
+        //    is a constant of both classes.
+        //    IconKeys with the icon geometry files. A key the palettes and the presets both define (SemiColorHighlight)
+        //    is a constant of both classes.
+        var iconKeys = new HashSet<string>(StringComparer.Ordinal);
+        if (Directory.Exists(Path.Combine(src, "Icons")))
+            foreach (var file in Directory.GetFiles(Path.Combine(src, "Icons"), "*.axaml"))
+                foreach (Match definition in Regex.Matches(Read(file), @"x:Key=""(?:\{x:Static semi:([\w.]+)\}|(\w+))"""))
+                {
+                    var reference = definition.Groups[1].Success ? definition.Groups[1].Value : null;
+                    if (reference is not null && !reference.StartsWith(IconClass + ".", StringComparison.Ordinal))
+                        errors.Add($"{Path.GetFileName(file)} defines a key through {reference}; icon keys go through {IconClass}.");
+                    iconKeys.Add(reference is null ? definition.Groups[2].Value : referenceToKey.GetValueOrDefault(reference, "?" + reference));
+                }
         var presetKeys = presets.SelectMany(p => p.Entries).Select(e => e.Key).ToHashSet(StringComparer.Ordinal);
         foreach (var token in tokens)
         {
@@ -244,6 +260,7 @@ public sealed class Library
                 var cls when cls == HighContrastTokenClass && !presetKeys.Contains(token.Key) => HighContrastTokenClass,
                 var cls when cls == TokenClass && !variables.ContainsKey(token.Key) => TokenClass,
                 var cls when cls == PaletteTokenClass && !light.ContainsKey(token.Key) => PaletteTokenClass,
+                var cls when cls == IconClass && !iconKeys.Contains(token.Key) => IconClass,
                 _ => null,
             };
             if (owner is not null)
@@ -256,6 +273,8 @@ public sealed class Library
                 errors.Add($"Variables.axaml defines '{key}' with no {TokenClass} constant.");
             foreach (var key in light.Keys.Where(k => tokens.All(t => t.Class != PaletteTokenClass || t.Key != k)))
                 errors.Add($"Palette/Light.axaml defines '{key}' with no {PaletteTokenClass} constant.");
+            foreach (var key in iconKeys.Where(k => tokens.All(t => t.Class != IconClass || t.Key != k)))
+                errors.Add($"Icons/*.axaml define '{key}' with no {IconClass} constant.");
             foreach (var entry in presets.SelectMany(p => p.Entries.Select(e => (Preset: p.Name, Key: e.Key)))
                                          .Where(x => x.Key.StartsWith("Semi", StringComparison.Ordinal) && tokens.All(t => t.Class != HighContrastTokenClass || t.Key != x.Key)))
                 errors.Add($"High-contrast preset '{entry.Preset}' defines '{entry.Key}' with no {HighContrastTokenClass} constant.");
@@ -283,10 +302,9 @@ public sealed class Library
                 themeKeys[$"{variant}/{file}"] = Regex.Matches(text, @"x:Key=""([^""]+)""[\s>]").Select(m => m.Groups[1].Value).ToArray();
                 if (variant == "HighContrast")
                 {
-                    // Only icon geometry has no constant; anything else must go through the token class.
+                    // Every key, icons included, goes through its key class.
                     var strings = Regex.Matches(text, @"ResourceKey=""([^""{]+)""|\{StaticResource ([^{}]+)\}")
-                                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value)
-                                    .Where(k => !k.StartsWith("SemiIcon", StringComparison.Ordinal)).Distinct().ToArray();
+                                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value).Distinct().ToArray();
                     if (strings.Length > 0)
                         errors.Add($"Themes/HighContrast/{file} references keys by string: {string.Join(", ", strings)}.");
                 }
@@ -299,9 +317,10 @@ public sealed class Library
             if (variants.Any(v => v.Any(shared.Contains)))
                 errors.Add($"Themes/{path} defines keys that a theme variant defines as well.");
         }
-        var tokenKeys = variables.Keys.Concat(light.Keys).Concat(presetKeys).ToHashSet(StringComparer.Ordinal);
+        var tokenKeys = variables.Keys.Concat(light.Keys).Concat(presetKeys).Concat(iconKeys).ToHashSet(StringComparer.Ordinal);
         foreach (var file in Sources("*.axaml").Where(f => !Path.GetRelativePath(src, f).StartsWith("Themes", StringComparison.OrdinalIgnoreCase)
-                                                          && !Path.GetRelativePath(src, f).StartsWith("Tokens", StringComparison.OrdinalIgnoreCase)))
+                                                          && !Path.GetRelativePath(src, f).StartsWith("Tokens", StringComparison.OrdinalIgnoreCase)
+                                                          && !Path.GetRelativePath(src, f).StartsWith("Icons", StringComparison.Ordinal)))
         {
             var text = Read(file);
             var name = Path.GetRelativePath(src, file);

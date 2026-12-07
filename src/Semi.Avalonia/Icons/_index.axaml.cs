@@ -1,5 +1,5 @@
 ﻿using Avalonia.Controls;
 
-namespace Semi.Avalonia;
+namespace Semi.Avalonia.Icons;
 
-public class Icons : ResourceDictionary;
+public class IconDictionary : ResourceDictionary;

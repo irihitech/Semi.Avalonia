@@ -7,12 +7,13 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Semi.Avalonia.Demo.Constant;
+using Semi.Avalonia.Icons;
 
 namespace Semi.Avalonia.Demo.ViewModels;
 
 public partial class IconDemoViewModel : ObservableObject
 {
-    private readonly Icons _resources = new();
+    private readonly IconDictionary _resources = new();
     private readonly DispatcherTimer _searchDebounce = new() { Interval = TimeSpan.FromMilliseconds(180) };
 
     private readonly Dictionary<string, IconItem> _fillIcons = new();
