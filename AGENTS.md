@@ -9,9 +9,9 @@ Semi.Avalonia is an Avalonia **theme** library: it themes the controls Avalonia 
   - `Tokens/Variables.axaml`: sizing, spacing, radius, font and motion tokens (values with zh comments).
   - `Tokens/Palette/{Light,Dark}.axaml`: colors — raw scales, per-hue brushes, semantic `SemiColor*` brushes, gradients and `BoxShadows`. `Tokens/HighContrast/*.axaml`: the Aquatic/Desert/Dusk/NightSky preset palettes; their keys have their own constants in `Tokens/HighContrast/HighContrastTokens.cs`.
   - `Controls/<Name>.axaml`: the actual ControlThemes and class selectors for a control (style classes = `^.Class` selectors; theme variants = keyed ControlThemes).
-  - `Themes/{Light,Dark}/<Name>.axaml`: per-control resource keys (Light and Dark define the same set). `Themes/HighContrast/` intentionally overrides only a subset — the presets inherit from their parent Light/Dark variant.
-  - `Themes/Shared/`: resources shared by every variant. `Locale/`: built-in control text per culture (`SemiTheme.Locale`).
-- `src/Semi.Avalonia.{DataGrid,TreeDataGrid,ColorPicker}`: satellite themes, each needs the main package.
+  - `Themes/{Light,Dark}/<Name>.axaml`: per-control resource keys (Light and Dark define the same set). `Themes/HighContrast/` overrides a subset — only primary and neutral entries; hue variants and shadows fall back to the default variant.
+  - `Themes/Shared/`: theme-independent entries, each key defined once. `Locale/`: built-in control text per culture (`SemiTheme.Locale`).
+- `src/Semi.Avalonia.{DataGrid,TreeDataGrid,ColorPicker}`: satellite themes, each needs the main package. DataGrid and ColorPicker mirror the `Themes/{Shared,Light,Dark,HighContrast}` layout.
 - `demo/Semi.Avalonia.Demo/Pages/<Name>Demo.axaml`: the live example of a themed control; the docs for AI assistants embed this source.
 - `tools/Semi.Avalonia.Llms`: generates the site's files for AI assistants (below) and doubles as the consistency gate for the theme sources.
 
@@ -20,7 +20,7 @@ Semi.Avalonia is an Avalonia **theme** library: it themes the controls Avalonia 
 - **New global keys** are defined as string literals in `Variables.axaml` (sizing, spacing, …) or in both palette files (colors). `Light` and `Dark` must define the same key set.
 - **No new hard-coded colors** in theme files; reference `Semi*` tokens (or compose from them). New style classes or ControlTheme variants are public API: add the selector/theme in `Controls/<Name>.axaml`, the resources in all due `Themes/*` files, and a matching demo page.
 - Class selectors are written `^.ClassName` inside the ControlTheme; pseudo-classes come from the control, never new ones invented.
-- **Light == Dark** per-control key sets; `HighContrast` stays a subset. `tools/Semi.Avalonia.Llms` fails on any drift — treat its exit code as a test result.
+- **Light == Dark** per-control key sets; `HighContrast` stays a subset (of Light). No key in both `Shared` and a variant. `Controls`/`Styles` never reference an L1 key; L2 aliases L1 only through `{x:Static semi:SemiTokens.*}` / `{x:Static semi:HighContrastTokens.*}`. `tools/Semi.Avalonia.Llms` fails on any drift — treat its exit code as a test result.
 - **Each token class mirrors the files that define its keys.** `SemiTokens` holds the keys of `Variables.axaml` and the Light/Dark palettes; `HighContrastTokens` holds the keys the preset palettes define — all of them and nothing else. A key both define (`SemiColorHighlight`) is a constant of both classes, and the high-contrast themes read it as `HighContrastTokens.ColorHighlight`. `tools/Semi.Avalonia.Llms` fails on any drift; it names both classes in `Library`, so a rename has to update that too.
 - No reflection; keep AOT/trimming safe. C# control-flow bodies always use braces.
 - The generated AI files (`llms.txt`, `*.md` pages, `skills/`) are written into the published web root by the deploy workflow — never hand-edit or commit them. One exception: `.claude/skills/semi-avalonia/` keeps a committed, regenerable copy of the skill for this repository's own development; treat it like a lock file (regenerate with the tool, never edit by hand).
