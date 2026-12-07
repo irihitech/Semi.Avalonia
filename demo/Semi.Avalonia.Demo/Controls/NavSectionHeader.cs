@@ -12,17 +12,19 @@ public partial class NavSectionHeader : ToggleButton
     [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
     public partial bool IsExpanded { get; set; }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    static NavSectionHeader()
     {
-        base.OnPropertyChanged(change);
+        IsExpandedProperty.Changed.AddClassHandler<NavSectionHeader>((o, e) => o.OnIsExpandedChanged(e));
+        IsCheckedProperty.Changed.AddClassHandler<NavSectionHeader>((o, e) => o.OnIsCheckedChanged(e));
+    }
 
-        if (change.Property == IsExpandedProperty)
-        {
-            SetCurrentValue(IsCheckedProperty, IsExpanded);
-        }
-        else if (change.Property == IsCheckedProperty)
-        {
-            SetCurrentValue(IsExpandedProperty, IsChecked == true);
-        }
+    private void OnIsExpandedChanged(AvaloniaPropertyChangedEventArgs args)
+    {
+        SetCurrentValue(IsCheckedProperty, args.GetNewValue<bool>());
+    }
+
+    private void OnIsCheckedChanged(AvaloniaPropertyChangedEventArgs args)
+    {
+        SetCurrentValue(IsExpandedProperty, args.GetNewValue<bool?>() == true);
     }
 }
