@@ -3,6 +3,7 @@
     x:Class="Semi.Avalonia.Demo.Pages.TabControlDemo"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Semi.Avalonia.Demo.ViewModels;assembly=Semi.Avalonia.Demo"
@@ -34,10 +35,10 @@
                     </StackPanel>
                     <Border MinHeight="150" Theme="{StaticResource CardBorder}">
                         <TabControl Classes.ReverseSeparator="{Binding #reverse.IsChecked}" TabStripPlacement="{Binding #place.SelectedValue}">
-                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource SemiIconFile}" />
-                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource SemiIconGlobe}" />
-                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
-                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource SemiIconHelpCircle}" />
+                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
+                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
+                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
                         </TabControl>
                     </Border>
                     <Border Height="300" Theme="{StaticResource CardBorder}">
@@ -53,10 +54,10 @@
                 <StackPanel>
                     <Border MinHeight="150" Theme="{StaticResource CardBorder}">
                         <TabControl TabStripPlacement="{Binding #place.SelectedValue}" Theme="{StaticResource LineTabControl}">
-                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource SemiIconFile}" />
-                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource SemiIconGlobe}" />
-                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
-                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource SemiIconHelpCircle}" />
+                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
+                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
+                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
                         </TabControl>
                     </Border>
                     <Border Height="300" Theme="{StaticResource CardBorder}">
@@ -74,10 +75,10 @@
                         Background="Transparent"
                         Theme="{StaticResource CardBorder}">
                         <TabControl TabStripPlacement="{Binding #place.SelectedValue}" Theme="{StaticResource CardTabControl}">
-                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource SemiIconFile}" />
-                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource SemiIconGlobe}" />
-                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
-                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource SemiIconHelpCircle}" />
+                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
+                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
+                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
                         </TabControl>
                     </Border>
                     <Border
@@ -95,10 +96,10 @@
                 <StackPanel>
                     <Border MinHeight="150" Theme="{StaticResource CardBorder}">
                         <TabControl TabStripPlacement="{Binding #place.SelectedValue}" Theme="{StaticResource ButtonTabControl}">
-                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource SemiIconFile}" />
-                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource SemiIconGlobe}" />
-                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
-                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource SemiIconHelpCircle}" />
+                            <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
+                            <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
+                            <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
                         </TabControl>
                     </Border>
                     <Border Height="300" Theme="{StaticResource CardBorder}">

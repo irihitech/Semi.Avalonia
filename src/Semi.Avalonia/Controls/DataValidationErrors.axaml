@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:collections="clr-namespace:System.Collections;assembly=netstandard">
     <ControlTheme x:Key="{x:Type DataValidationErrors}" TargetType="DataValidationErrors">
         <Setter Property="Template">
@@ -96,7 +97,7 @@
                     </ToolTip.Tip>
                     <PathIcon
                         Theme="{StaticResource InnerPathIcon}"
-                        Data="{StaticResource SemiIconIssueStroked}"
+                        Data="{StaticResource {x:Static semi:IconKeys.IssueStroked}}"
                         Foreground="{DynamicResource DataValidationErrorsForeground}" />
                 </Panel>
             </DataTemplate>

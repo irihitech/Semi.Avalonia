@@ -93,7 +93,7 @@
                                             Width="{Binding Size}"
                                             Height="{Binding Size}"
                                             Theme="{DynamicResource InnerPathIcon}"
-                                            Data="{StaticResource SemiIconSemiLogo}" />
+                                            Data="{StaticResource {x:Static semi:IconKeys.SemiLogo}}" />
                                     </DataTemplate>
                                     <DataTemplate DataType="x:Double">
                                         <Border
@@ -172,7 +172,7 @@
                                 Command="{Binding $parent[pages:VariablesDemo].Copy}"
                                 CommandParameter="{Binding CopyText}"
                                 Theme="{DynamicResource  SquareButton}"
-                                Content="{StaticResource SemiIconCopy}" />
+                                Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

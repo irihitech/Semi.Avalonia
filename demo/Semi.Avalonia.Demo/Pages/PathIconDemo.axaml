@@ -14,7 +14,7 @@
             <StackPanel.Styles>
                 <Style Selector="PathIcon">
                     <Setter Property="Theme" Value="{DynamicResource InnerPathIcon}" />
-                    <Setter Property="Data" Value="{StaticResource SemiIconSearch}" />
+                    <Setter Property="Data" Value="{StaticResource {x:Static semi:IconKeys.Search}}" />
                 </Style>
             </StackPanel.Styles>
             <PathIcon Classes="ExtraSmall" />
@@ -33,6 +33,6 @@
             Height="{Binding #width.Value}"
             Foreground="{DynamicResource {x:Static semi:PaletteKeys.Blue6}}"
             BorderBrush="{DynamicResource {x:Static semi:PaletteKeys.Red6}}"
-            Data="{StaticResource SemiIconHome}" />
+            Data="{StaticResource {x:Static semi:IconKeys.Home}}" />
     </StackPanel>
 </ContentPage>

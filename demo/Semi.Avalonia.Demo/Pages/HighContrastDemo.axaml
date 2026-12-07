@@ -29,7 +29,7 @@
                     HorizontalAlignment="Right"
                     IsChecked="True"
                     Theme="{DynamicResource SquareButton}"
-                    Content="{StaticResource SemiIconSidebar}" />
+                    Content="{StaticResource {x:Static semi:IconKeys.Sidebar}}" />
                 <Border IsVisible="{Binding #splitView.IsPaneOpen}" Theme="{DynamicResource CardBorder}">
                     <Panel>
                         <TextBlock
@@ -314,7 +314,7 @@
                                             Command="{Binding $parent[pages:HighContrastDemo].Copy}"
                                             CommandParameter="{Binding CopyText}"
                                             Theme="{DynamicResource  SquareButton}"
-                                            Content="{StaticResource SemiIconCopy}" />
+                                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
                                     </DataTemplate>
                                 </TableViewColumn.CellTemplate>
                             </TableViewColumn>

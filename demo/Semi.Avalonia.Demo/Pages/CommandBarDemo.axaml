@@ -2,6 +2,7 @@
     x:Class="Semi.Avalonia.Demo.Pages.CommandBarDemo"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
@@ -58,18 +59,18 @@
                     IsOpen="{Binding #isop.IsChecked}"
                     IsSticky="{Binding #isst.IsChecked}"
                     Width="{Binding #ws.Value}">
-                    <CommandBarButton Label="New" Icon="{DynamicResource SemiIconPlus}" />
-                    <CommandBarButton Label="Save" Icon="{DynamicResource SemiIconSave}" />
+                    <CommandBarButton Label="New" Icon="{DynamicResource {x:Static semi:IconKeys.Plus}}" />
+                    <CommandBarButton Label="Save" Icon="{DynamicResource {x:Static semi:IconKeys.Save}}" />
                     <CommandBarSeparator />
-                    <CommandBarToggleButton Label="Bold" Icon="{DynamicResource SemiIconBold}" />
-                    <CommandBarToggleButton Label="Italic" Icon="{DynamicResource SemiIconItalic}" />
-                    <CommandBarToggleButton IsChecked="True" IsEnabled="False" Label="Underline" Icon="{DynamicResource SemiIconUnderline}" />
+                    <CommandBarToggleButton Label="Bold" Icon="{DynamicResource {x:Static semi:IconKeys.Bold}}" />
+                    <CommandBarToggleButton Label="Italic" Icon="{DynamicResource {x:Static semi:IconKeys.Italic}}" />
+                    <CommandBarToggleButton IsChecked="True" IsEnabled="False" Label="Underline" Icon="{DynamicResource {x:Static semi:IconKeys.Underline}}" />
                     <CommandBarSeparator />
-                    <CommandBarButton Label="Share" Icon="{DynamicResource SemiIconShare}" />
-                    <CommandBarButton Label="Export" Icon="{DynamicResource SemiIconExport}" />
-                    <CommandBarButton Label="Print" Icon="{DynamicResource SemiIconPrint}" />
+                    <CommandBarButton Label="Share" Icon="{DynamicResource {x:Static semi:IconKeys.Share}}" />
+                    <CommandBarButton Label="Export" Icon="{DynamicResource {x:Static semi:IconKeys.Export}}" />
+                    <CommandBarButton Label="Print" Icon="{DynamicResource {x:Static semi:IconKeys.Print}}" />
                     <CommandBarSeparator />
-                    <CommandBarButton Label="Delete" Icon="{DynamicResource SemiIconDelete}" />
+                    <CommandBarButton Label="Delete" Icon="{DynamicResource {x:Static semi:IconKeys.Delete}}" />
                 </CommandBar>
             </GroupBox>
 
@@ -79,12 +80,12 @@
                     <TextBlock Text="CommandBar — With Secondary Commands (overflow)" />
                 </GroupBox.Header>
                 <CommandBar>
-                    <CommandBarButton Label="New" Icon="{DynamicResource SemiIconPlus}" />
-                    <CommandBarButton Label="Save" Icon="{DynamicResource SemiIconSave}" />
-                    <CommandBarButton Label="Share" Icon="{DynamicResource SemiIconShare}" />
+                    <CommandBarButton Label="New" Icon="{DynamicResource {x:Static semi:IconKeys.Plus}}" />
+                    <CommandBarButton Label="Save" Icon="{DynamicResource {x:Static semi:IconKeys.Save}}" />
+                    <CommandBarButton Label="Share" Icon="{DynamicResource {x:Static semi:IconKeys.Share}}" />
                     <CommandBar.SecondaryCommands>
-                        <CommandBarButton Label="Export" Icon="{DynamicResource SemiIconExport}" />
-                        <CommandBarButton Label="Delete" Icon="{DynamicResource SemiIconDelete}" />
+                        <CommandBarButton Label="Export" Icon="{DynamicResource {x:Static semi:IconKeys.Export}}" />
+                        <CommandBarButton Label="Delete" Icon="{DynamicResource {x:Static semi:IconKeys.Delete}}" />
                     </CommandBar.SecondaryCommands>
                 </CommandBar>
             </GroupBox>

@@ -1,11 +1,11 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
     <Design.PreviewWith>
         <TabbedPage Width="400" Height="800" TabPlacement="Bottom">
-            <ContentPage Icon="{DynamicResource SemiIconHome}" Header="Home" />
-            <ContentPage Icon="{DynamicResource SemiIconSearch}" Header="Search" />
-            <ContentPage Icon="{DynamicResource SemiIconSetting}" Header="Settings" />
+            <ContentPage Icon="{DynamicResource {x:Static semi:IconKeys.Home}}" Header="Home" />
+            <ContentPage Icon="{DynamicResource {x:Static semi:IconKeys.Search}}" Header="Search" />
+            <ContentPage Icon="{DynamicResource {x:Static semi:IconKeys.Setting}}" Header="Settings" />
         </TabbedPage>
     </Design.PreviewWith>
 

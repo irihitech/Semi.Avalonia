@@ -159,7 +159,8 @@ public static class Contract
                     presetEntries[entry.Key] = values = new SortedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 values[preset.Name] = entry.Value;
             }
-        var keys = lib.Tokens.Select(t => t.Key)
+        // Icons are geometry without a variant value; the token page lists their members instead.
+        var keys = lib.Tokens.Where(t => t.Class != Library.IconClass).Select(t => t.Key)
             .Concat(lib.Variables.Keys)
             .Concat(palette.Keys)
             .Concat(presetEntries.Keys)

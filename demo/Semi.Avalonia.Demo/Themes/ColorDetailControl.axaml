@@ -1,6 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
     xmlns:controls="clr-namespace:Semi.Avalonia.Demo.Controls">
     <ControlTheme x:Key="{x:Type controls:ColorDetailControl}" TargetType="controls:ColorDetailControl">
         <Setter Property="Template">
@@ -36,7 +37,7 @@
                             Command="{Binding $parent[controls:ColorDetailControl].Copy}"
                             CommandParameter="{x:Static controls:ColorDetailControl.KEY_ResourceKey}"
                             Theme="{DynamicResource  SquareButton}"
-                            Content="{StaticResource SemiIconCopy}" />
+                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
                         <SelectableTextBlock
                             Grid.Row="2"
                             Grid.Column="0"
@@ -50,7 +51,7 @@
                             CommandParameter="{x:Static controls:ColorDetailControl.KEY_ColorResourceKey}"
                             IsVisible="{TemplateBinding ColorResourceKey, Converter={x:Static ObjectConverters.IsNotNull}}"
                             Theme="{DynamicResource  SquareButton}"
-                            Content="{StaticResource SemiIconCopy}" />
+                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
 
                         <!--  Row 3-4-5 HEX  -->
                         <TextBlock
@@ -72,7 +73,7 @@
                             Command="{Binding $parent[controls:ColorDetailControl].Copy}"
                             CommandParameter="{x:Static controls:ColorDetailControl.KEY_Hex}"
                             Theme="{DynamicResource  SquareButton}"
-                            Content="{StaticResource SemiIconCopy}" />
+                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
                         <SelectableTextBlock
                             Grid.Row="5"
                             Grid.Column="0"
@@ -84,7 +85,7 @@
                             Command="{Binding $parent[controls:ColorDetailControl].Copy}"
                             CommandParameter="{x:Static controls:ColorDetailControl.KEY_Hex2}"
                             Theme="{DynamicResource  SquareButton}"
-                            Content="{StaticResource SemiIconCopy}" />
+                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
 
                         <!--  Row 6-7 Opacity  -->
                         <TextBlock
@@ -106,7 +107,7 @@
                             Command="{Binding $parent[controls:ColorDetailControl].Copy}"
                             CommandParameter="{x:Static controls:ColorDetailControl.KEY_Opacity}"
                             Theme="{DynamicResource  SquareButton}"
-                            Content="{StaticResource SemiIconCopy}" />
+                            Content="{StaticResource {x:Static semi:IconKeys.Copy}}" />
 
                     </Grid>
                 </StackPanel>

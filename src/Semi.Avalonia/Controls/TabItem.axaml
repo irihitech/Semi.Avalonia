@@ -7,12 +7,12 @@
             Width="400"
             Height="400"
             Margin="20">
-            <TabItem Theme="{DynamicResource CardTabItem}" Header="文档" Icon="{StaticResource SemiIconFile}" />
+            <TabItem Theme="{DynamicResource CardTabItem}" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
             <TabControl TabStripPlacement="Top" Theme="{DynamicResource LineTabControl}">
-                <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource SemiIconFile}" />
-                <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource SemiIconGlobe}" />
-                <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
-                <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource SemiIconHelpCircle}" />
+                <TabItem Content="Hello 1" Header="文档" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                <TabItem Content="Hello 2" Header="快速起步" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
+                <TabItem Content="Hello 4" Header="无效" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
+                <TabItem Content="Hello 3" Header="帮助" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
             </TabControl>
         </StackPanel>
     </Design.PreviewWith>

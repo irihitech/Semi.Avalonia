@@ -28,7 +28,7 @@
             <TextBox.InnerLeftContent>
                 <PathIcon
                     Theme="{DynamicResource InnerPathIcon}"
-                    Data="{StaticResource SemiIconSearch}" />
+                    Data="{StaticResource {x:Static semi:IconKeys.Search}}" />
             </TextBox.InnerLeftContent>
         </TextBox>
     </DrawerPage.DrawerHeader>
@@ -101,20 +101,20 @@
                 <Button
                     Command="{Binding OpenUrlCommand}"
                     CommandParameter="{Binding DocumentationUrl}"
-                    Content="{StaticResource SemiIconGlobe}"
+                    Content="{StaticResource {x:Static semi:IconKeys.Globe}}"
                     Theme="{DynamicResource SquareButton}"
                     ToolTip.Tip="{Binding DocumentationTooltip^}" />
 
                 <Button
                     Command="{Binding OpenUrlCommand}"
                     CommandParameter="{Binding RepoUrl}"
-                    Content="{StaticResource SemiIconGithubLogo}"
+                    Content="{StaticResource {x:Static semi:IconKeys.GithubLogo}}"
                     Theme="{DynamicResource SquareButton}"
                     ToolTip.Tip="{Binding RepositoryTooltip^}" />
 
                 <Button
                     Command="{Binding NavigateToSettingsCommand}"
-                    Content="{StaticResource SemiIconSetting}"
+                    Content="{StaticResource {x:Static semi:IconKeys.Setting}}"
                     Theme="{DynamicResource SquareButton}"
                     ToolTip.Tip="{Binding SettingsItem.Title^}" />
             </StackPanel>

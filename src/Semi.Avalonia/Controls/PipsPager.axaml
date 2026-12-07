@@ -1,6 +1,6 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
     
     <Design.PreviewWith>
         <StackPanel Margin="20" >
@@ -68,7 +68,7 @@
                         Theme="{TemplateBinding PreviousButtonTheme}"
                         IsVisible="{TemplateBinding IsPreviousButtonVisible}"
                         Foreground="{DynamicResource PipsPagerButtonForeground}"
-                        Content="{StaticResource SemiIconSmallTriangleLeft}" />
+                        Content="{StaticResource {x:Static semi:IconKeys.SmallTriangleLeft}}" />
 
                     <ListBox
                         Name="PART_PipsPagerList"
@@ -91,7 +91,7 @@
                         Name="PART_NextButton"
                         Theme="{TemplateBinding NextButtonTheme}"
                         Foreground="{DynamicResource PipsPagerButtonForeground}"
-                        Content="{StaticResource SemiIconSmallTriangleRight}"
+                        Content="{StaticResource {x:Static semi:IconKeys.SmallTriangleRight}}"
                         IsVisible="{TemplateBinding IsNextButtonVisible}" />
                 </StackPanel>
             </ControlTemplate>
@@ -109,10 +109,10 @@
             </Style>
 
             <Style Selector="^ /template/ Button#PART_PreviousButton">
-                <Setter Property="Content" Value="{DynamicResource SemiIconSmallTriangleTop}" />
+                <Setter Property="Content" Value="{DynamicResource {x:Static semi:IconKeys.SmallTriangleTop}}" />
             </Style>
             <Style Selector="^ /template/ Button#PART_NextButton">
-                <Setter Property="Content" Value="{DynamicResource SemiIconSmallTriangleDown}" />
+                <Setter Property="Content" Value="{DynamicResource {x:Static semi:IconKeys.SmallTriangleDown}}" />
             </Style>
         </Style>
 

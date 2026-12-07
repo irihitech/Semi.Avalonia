@@ -2,12 +2,12 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="https://irihi.tech/semi">
-    <StaticResource x:Key="WindowCloseIconGlyph" ResourceKey="SemiIconClose" />
-    <StaticResource x:Key="WindowMinimizeGlyph" ResourceKey="SemiIconMinus" />
-    <StaticResource x:Key="WindowExpandGlyph" ResourceKey="SemiIconExpand" />
-    <StaticResource x:Key="WindowCollapseGlyph" ResourceKey="SemiIconShrink" />
-    <StaticResource x:Key="WindowMaximizeGlyph" ResourceKey="SemiIconMaximize2" />
-    <StaticResource x:Key="WindowRestoreGlyph" ResourceKey="SemiIconRestore" />
+    <StaticResource x:Key="WindowCloseIconGlyph" ResourceKey="{x:Static semi:IconKeys.Close}" />
+    <StaticResource x:Key="WindowMinimizeGlyph" ResourceKey="{x:Static semi:IconKeys.Minus}" />
+    <StaticResource x:Key="WindowExpandGlyph" ResourceKey="{x:Static semi:IconKeys.Expand}" />
+    <StaticResource x:Key="WindowCollapseGlyph" ResourceKey="{x:Static semi:IconKeys.Shrink}" />
+    <StaticResource x:Key="WindowMaximizeGlyph" ResourceKey="{x:Static semi:IconKeys.Maximize2}" />
+    <StaticResource x:Key="WindowRestoreGlyph" ResourceKey="{x:Static semi:IconKeys.Restore}" />
 
     <StaticResource x:Key="CaptionButtonCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
     <StaticResource x:Key="CaptionButtonWidth" ResourceKey="{x:Static semi:VariableKeys.SpacingExtraLoose}" />

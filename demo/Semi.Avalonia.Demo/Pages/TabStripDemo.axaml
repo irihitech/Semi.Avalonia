@@ -2,6 +2,7 @@
     Theme="{StaticResource ScrollPage}"
     xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Semi.Avalonia.Demo.ViewModels"
@@ -17,12 +18,12 @@
                 <StackPanel>
                     <Border Theme="{StaticResource CardBorder}">
                         <TabStrip>
-                            <TabStripItem Content="Tab 1" Icon="{StaticResource SemiIconFile}" />
-                            <TabStripItem Content="Tab 2" Icon="{StaticResource SemiIconGlobe}" />
+                            <TabStripItem Content="Tab 1" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabStripItem Content="Tab 2" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
                             <TabStripItem Content="Tab 3" />
-                            <TabStripItem Content="中文中文" Icon="{StaticResource SemiIconHelpCircle}" />
-                            <TabStripItem Icon="{StaticResource SemiIconSetting}" />
-                            <TabStripItem Content="Tab 4" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
+                            <TabStripItem Content="中文中文" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
+                            <TabStripItem Icon="{StaticResource {x:Static semi:IconKeys.Setting}}" />
+                            <TabStripItem Content="Tab 4" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
                         </TabStrip>
                     </Border>
                     <Border Theme="{StaticResource CardBorder}">
@@ -35,12 +36,12 @@
                 <StackPanel>
                     <Border Theme="{StaticResource CardBorder}">
                         <TabStrip Theme="{StaticResource LineTabStrip}">
-                            <TabStripItem Content="Tab 1" Icon="{StaticResource SemiIconFile}" />
-                            <TabStripItem Content="Tab 2" Icon="{StaticResource SemiIconGlobe}" />
+                            <TabStripItem Content="Tab 1" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabStripItem Content="Tab 2" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
                             <TabStripItem Content="Tab 3" />
-                            <TabStripItem Content="中文中文" Icon="{StaticResource SemiIconHelpCircle}" />
-                            <TabStripItem Icon="{StaticResource SemiIconSetting}" />
-                            <TabStripItem Content="Tab 4" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
+                            <TabStripItem Content="中文中文" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
+                            <TabStripItem Icon="{StaticResource {x:Static semi:IconKeys.Setting}}" />
+                            <TabStripItem Content="Tab 4" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
                         </TabStrip>
                     </Border>
                     <Border Theme="{StaticResource CardBorder}">
@@ -56,12 +57,12 @@
                         Background="Transparent"
                         Theme="{StaticResource CardBorder}">
                         <TabStrip Theme="{StaticResource CardTabStrip}">
-                            <TabStripItem Content="Tab 1" Icon="{StaticResource SemiIconFile}" />
-                            <TabStripItem Content="Tab 2" Icon="{StaticResource SemiIconGlobe}" />
+                            <TabStripItem Content="Tab 1" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabStripItem Content="Tab 2" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
                             <TabStripItem Content="Tab 3" />
-                            <TabStripItem Content="中文中文" Icon="{StaticResource SemiIconHelpCircle}" />
-                            <TabStripItem Icon="{StaticResource SemiIconSetting}" />
-                            <TabStripItem Content="Tab 4" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
+                            <TabStripItem Content="中文中文" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
+                            <TabStripItem Icon="{StaticResource {x:Static semi:IconKeys.Setting}}" />
+                            <TabStripItem Content="Tab 4" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
                         </TabStrip>
                     </Border>
                     <Border
@@ -77,12 +78,12 @@
                 <StackPanel>
                     <Border Theme="{StaticResource CardBorder}">
                         <TabStrip Theme="{StaticResource ButtonTabStrip}">
-                            <TabStripItem Content="Tab 1" Icon="{StaticResource SemiIconFile}" />
-                            <TabStripItem Content="Tab 2" Icon="{StaticResource SemiIconGlobe}" />
+                            <TabStripItem Content="Tab 1" Icon="{StaticResource {x:Static semi:IconKeys.File}}" />
+                            <TabStripItem Content="Tab 2" Icon="{StaticResource {x:Static semi:IconKeys.Globe}}" />
                             <TabStripItem Content="Tab 3" />
-                            <TabStripItem Content="中文中文" Icon="{StaticResource SemiIconHelpCircle}" />
-                            <TabStripItem Icon="{StaticResource SemiIconSetting}" />
-                            <TabStripItem Content="Tab 4" Icon="{StaticResource SemiIconClear}" IsEnabled="False" />
+                            <TabStripItem Content="中文中文" Icon="{StaticResource {x:Static semi:IconKeys.HelpCircle}}" />
+                            <TabStripItem Icon="{StaticResource {x:Static semi:IconKeys.Setting}}" />
+                            <TabStripItem Content="Tab 4" Icon="{StaticResource {x:Static semi:IconKeys.Clear}}" IsEnabled="False" />
                         </TabStrip>
                     </Border>
                     <Border Theme="{StaticResource CardBorder}">
