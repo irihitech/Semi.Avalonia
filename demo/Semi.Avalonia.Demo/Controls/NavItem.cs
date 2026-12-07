@@ -13,22 +13,22 @@ namespace Semi.Avalonia.Demo.Controls;
 [PseudoClasses(":selected")]
 public partial class NavItem : ToggleButton
 {
+    [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
+    public partial bool IsSelected { get; set; }
+
+    static NavItem()
+    {
+        IsSelectedProperty.Changed.AddClassHandler<NavItem>((o, e) => o.OnIsSelectedChanged(e));
+    }
+
     public NavItem()
     {
         UpdatePseudoClasses(IsSelected);
     }
 
-    [GeneratedStyledProperty(DefaultBindingMode = BindingMode.TwoWay)]
-    public partial bool IsSelected { get; set; }
-
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    private void OnIsSelectedChanged(AvaloniaPropertyChangedEventArgs args)
     {
-        base.OnPropertyChanged(change);
-
-        if (change.Property == IsSelectedProperty)
-        {
-            UpdatePseudoClasses(change.GetNewValue<bool>());
-        }
+        UpdatePseudoClasses(args.GetNewValue<bool>());
     }
 
     private void UpdatePseudoClasses(bool isSelected)
