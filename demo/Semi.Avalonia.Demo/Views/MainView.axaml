@@ -15,7 +15,7 @@
     Margin="8"
     Background="Transparent"
     DrawerLayoutBehavior="{OnFormFactor Split, Mobile=Overlay}"
-    DrawerBackground="{DynamicResource {x:Static semi:VariableKeys.ColorBackground1}}"
+    DrawerBackground="{DynamicResource {x:Static semi:PaletteKeys.ColorBackground1}}"
     DrawerLength="280"
     IsOpen="{OnFormFactor Desktop=True, Mobile=False}">
 
@@ -80,7 +80,7 @@
 
                 <TextBlock
                     Margin="16,12"
-                    Foreground="{DynamicResource {x:Static semi:VariableKeys.ColorText2}}"
+                    Foreground="{DynamicResource {x:Static semi:PaletteKeys.ColorText2}}"
                     IsVisible="{Binding ShowEmptySearchState}"
                     Text="{Binding EmptySearchMessage^}" />
             </StackPanel>
