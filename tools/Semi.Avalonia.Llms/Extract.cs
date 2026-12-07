@@ -197,8 +197,8 @@ public sealed class Library
                 if (keySets.TryGetValue("Dark", out var darkKeys) && !lightKeys.SetEquals(darkKeys))
                     errors.Add($"Override keys for '{name}' differ between the Light and Dark themes: {lightKeys.Count} vs {darkKeys.Count} keys.");
                 if (keySets.TryGetValue("HighContrast", out var contrastKeys))
-                    foreach (var key in contrastKeys.Where(k => !lightKeys.Contains(k) && !(keySets.GetValueOrDefault("Dark")?.Contains(k) ?? false)))
-                        warnings.Add($"'{name}' defines override key '{key}' only in the HighContrast theme.");
+                    foreach (var key in contrastKeys.Where(k => !lightKeys.Contains(k)))
+                        errors.Add($"'{name}' defines override key '{key}' only in the HighContrast theme.");
             }
 
             var demoPath = Path.Combine(root, "demo", "Semi.Avalonia.Demo", "Pages", name + "Demo.axaml");
@@ -262,6 +262,58 @@ public sealed class Library
         }
         else
             warnings.Add("SemiTokens.cs not found — documenting keys as string literals (pre-static-token sources).");
+
+        // 7. Layering (docs/theme-resource-conventions.md): every index lists exactly the files of its folder in
+        //    name order, a key lives in either Shared or the variants, the control layer never names an L1 key and
+        //    no dictionary composes resources with a mixer extension.
+        var themeKeys = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+        foreach (var variant in new[] { "Shared", "Light", "Dark", "HighContrast" })
+        {
+            var folder = Path.Combine(src, "Themes", variant);
+            if (!Directory.Exists(folder)) continue;
+            var expected = Directory.GetFiles(folder, "*.axaml").Select(f => Path.GetFileName(f)!).Where(f => f != "_index.axaml")
+                                    .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToArray();
+            var actual = Regex.Matches(Read(Path.Combine(folder, "_index.axaml")), @"Source=""([^""]+)""")
+                              .Select(m => m.Groups[1].Value).ToArray();
+            if (!actual.SequenceEqual(expected))
+                errors.Add($"Themes/{variant}/_index.axaml does not list the folder's files in name order.");
+            foreach (var file in expected)
+            {
+                var text = Read(Path.Combine(folder, file));
+                themeKeys[$"{variant}/{file}"] = Regex.Matches(text, @"x:Key=""([^""]+)""[\s>]").Select(m => m.Groups[1].Value).ToArray();
+                if (variant == "HighContrast")
+                {
+                    // Only icon geometry has no constant; anything else must go through the token class.
+                    var strings = Regex.Matches(text, @"ResourceKey=""([^""{]+)""|\{StaticResource ([^{}]+)\}")
+                                    .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value)
+                                    .Where(k => !k.StartsWith("SemiIcon", StringComparison.Ordinal)).Distinct().ToArray();
+                    if (strings.Length > 0)
+                        errors.Add($"Themes/HighContrast/{file} references keys by string: {string.Join(", ", strings)}.");
+                }
+            }
+        }
+        foreach (var (path, keys) in themeKeys.Where(kv => kv.Key.StartsWith("Shared/", StringComparison.Ordinal)))
+        {
+            var shared = keys.ToHashSet(StringComparer.Ordinal);
+            var variants = new[] { "Light", "Dark", "HighContrast" }.Select(v => themeKeys.GetValueOrDefault($"{v}/{path[7..]}") ?? Array.Empty<string>());
+            if (variants.Any(v => v.Any(shared.Contains)))
+                errors.Add($"Themes/{path} defines keys that a theme variant defines as well.");
+        }
+        var tokenKeys = defined.Union(presetKeys).ToHashSet(StringComparer.Ordinal);
+        foreach (var file in Sources("*.axaml").Where(f => !Path.GetRelativePath(src, f).StartsWith("Themes", StringComparison.OrdinalIgnoreCase)
+                                                          && !Path.GetRelativePath(src, f).StartsWith("Tokens", StringComparison.OrdinalIgnoreCase)))
+        {
+            var text = Read(file);
+            var name = Path.GetRelativePath(src, file);
+            if (Regex.IsMatch(text, @"MixerExtension"))
+                errors.Add($"{name} uses a mixer extension; alias the token or write the value.");
+            if (!HasConstants) continue;
+            var literal = Regex.Matches(text, @"ResourceKey=""([^""]+)""").Select(m => m.Groups[1].Value)
+                               .Concat(Regex.Matches(text, @"\{(?:Static|Dynamic)Resource ([^}.]+)\}").Select(m => m.Groups[1].Value))
+                               .Where(tokenKeys.Contains).Distinct().ToArray();
+            if (literal.Length > 0)
+                errors.Add($"{name} references L1 keys by string: {string.Join(", ", literal)}.");
+        }
 
         Tokens = tokens;
         Variables = variables;
