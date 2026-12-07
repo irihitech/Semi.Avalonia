@@ -30,7 +30,7 @@ public sealed record HighContrastPreset(string Name, IReadOnlyList<PresetEntry> 
 
 /// <summary>
 /// Everything the site is built from, extracted from the repository's own sources:
-/// <c>VariableKeys.cs</c>, <c>Tokens/HighContrast/HighContrastKeys.cs</c>, <c>Tokens/Variables.axaml</c>, <c>Tokens/Palette/*.axaml</c>,
+/// <c>VariableKeys.cs</c>, <c>Tokens/HighContrastKeys.cs</c>, <c>Tokens/Variables.axaml</c>, <c>Tokens/Palette/*.axaml</c>,
 /// <c>Controls/*.axaml</c> (selectors and ControlTheme keys), <c>Themes/{Light,Dark,HighContrast}/*.axaml</c>
 /// (override keys) and the demo pages. Collects consistency errors instead of throwing;
 /// the program refuses to write any file when <see cref="Errors"/> is not empty.
@@ -88,7 +88,7 @@ public sealed class Library
                  {
                      (TokenClass, constantsPath, "Misc"),
                      (PaletteTokenClass, Path.Combine(src, "Tokens", PaletteTokenClass + ".cs"), "Misc"),
-                     (HighContrastTokenClass, Path.Combine(src, "Tokens", "HighContrast", HighContrastTokenClass + ".cs"), HighContrastGroup),
+                     (HighContrastTokenClass, Path.Combine(src, "Tokens", HighContrastTokenClass + ".cs"), HighContrastGroup),
                      (IconClass, Path.Combine(src, "Icons", IconClass + ".cs"), "Icons"),
                  })
         {
