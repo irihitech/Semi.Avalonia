@@ -1,6 +1,6 @@
-namespace Semi.Avalonia;
+namespace Semi.Avalonia.Tokens;
 
-public static class SemiTokens
+public static class VariableKeys
 {
     #region Sizing
 

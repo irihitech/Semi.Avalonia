@@ -17,8 +17,8 @@
 ## 2. Static token 写法
 
 - 引用 L1 一律用常量类 + `x:Static`，由编译器检查成员名：
-  - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />`
-  - 高对比度：`{x:Static semi:HighContrastTokens.ColorHighlight}`
+  - `<StaticResource x:Key="ButtonPrimaryForeground" ResourceKey="{x:Static semi:VariableKeys.ColorPrimary}" />`
+  - 高对比度：`{x:Static semi:HighContrastKeys.ColorHighlight}`
 - **禁止**字符串 key 引用 L1（`ResourceKey="SemiColorPrimary"`、`{DynamicResource SemiColorPrimary}`）。
 - 图标几何等没有常量的资源，允许字符串 key（`SemiIconClose`）。
 - L2 的 key 名本身用普通字符串 `x:Key`，保持可被使用方按名覆盖。
@@ -52,9 +52,9 @@ Themes/
 - 其余：写具体值。
 
 ```xml
-<StaticResource x:Key="BannerBorderPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseTight}" />
+<StaticResource x:Key="BannerBorderPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessBaseTight}" />
 <Thickness x:Key="AnchorIndent">8,4,0,4</Thickness>
-<StaticResource x:Key="ButtonGroupCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+<StaticResource x:Key="ButtonGroupCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
 <CornerRadius x:Key="ClockHourHandCornerRadius">8</CornerRadius>
 ```
 
@@ -103,7 +103,7 @@ Themes/
 - **不要**把阴影置空：`BoxShadows` 保持回落。
 - 明显是刻意设定的值**不要**覆盖，即使它看起来在高对比度下不合适，例如 `PipsPagerButtonForeground`（0.5 透明度 + 黑色）、`TextBlock*Foreground` 的几档灰阶、输入框 `Classes="Bordered"` 的那组资源。
 - 与回落值相同的条目（如透明底色）、会改变类型的条目也不写。
-- 系统颜色一律通过 `HighContrastTokens` 类引用，**禁止** `WindowColor`、`HighlightColor` 这类字符串 key。
+- 系统颜色一律通过 `HighContrastKeys` 类引用，**禁止** `WindowColor`、`HighlightColor` 这类字符串 key。
 - 强调底色与文字按 Highlight / HighlightText 配对；普通底色与内容用 Window / WindowText；边框和状态用 Hotlight、ButtonFace、ButtonText、GrayText。
 - 高对比度的取值是设计决定，需要人工逐页过，不能只靠规则推导。
 
@@ -139,7 +139,7 @@ Themes/
 2026-12-06 改造后（分支 `refactor/theme-resource-layering`）：
 
 - 已合规：`Controls` 无 L1 引用、无 Mixer，L2 别名全部走 `x:Static`，四套索引有序，主包 / DataGrid / ColorPicker 的高对比度变体已注册。
-- `Semi.Avalonia.TreeDataGrid` 未改造，仍是扁平的 `Light.axaml` / `Dark.axaml` / `Shared.axaml` 和字符串 key：它的目标框架是 `net6.0`，而主包只出 net8.0 / net10.0，拿不到 `SemiTokens` 的编译期引用。
+- `Semi.Avalonia.TreeDataGrid` 未改造，仍是扁平的 `Light.axaml` / `Dark.axaml` / `Shared.axaml` 和字符串 key：它的目标框架是 `net6.0`，而主包只出 net8.0 / net10.0，拿不到 `VariableKeys` 的编译期引用。
 - 模板里单处使用的间距字面量按第 6 节保留（`DatePicker`、`TimePicker`、`Slider` 等）。
 - 已知但未处理的公开 key：`ColorSliderThumbBorderBrush` 实际类型是 `Thickness`（名字是历史遗留）；`ColorViewComponentNumericMargin` 是 `x:Double` 却写着 `Thickness` 的值，且没有使用处。
 - 第 11 节第 9 条（各主题实际过一遍界面）尚未执行。

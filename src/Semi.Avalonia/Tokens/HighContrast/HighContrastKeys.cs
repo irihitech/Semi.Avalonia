@@ -1,10 +1,10 @@
-namespace Semi.Avalonia;
+namespace Semi.Avalonia.Tokens;
 
 /// <summary>
 /// Resource keys the high-contrast preset themes define (Tokens/HighContrast/*.axaml), one constant per key.
-/// A key the Light and Dark palettes define as well, such as SemiColorHighlight, is also a SemiTokens constant.
+/// A key the Light and Dark palettes define as well, such as SemiColorHighlight, is also a VariableKeys constant.
 /// </summary>
-public static class HighContrastTokens
+public static class HighContrastKeys
 {
     public const string ColorWindow = "SemiColorWindow";
     public const string ColorWindowText = "SemiColorWindowText";
