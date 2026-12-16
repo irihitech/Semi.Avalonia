@@ -1,6 +1,6 @@
 # Semi.Avalonia tokens
 
-Every resource key of the theme, extracted from the sources of version 12.2.0-beta1. Use the key with `DynamicResource`, or the member of the key class that mirrors its file with `x:Static` (`VariableKeys`, `PaletteKeys`, `HighContrastKeys`) — a mistyped member fails at build time.
+Every resource key of the theme, extracted from the sources of version 12.2.0-beta2. Use the key with `DynamicResource`, or the member of the key class that mirrors its file with `x:Static` (`VariableKeys`, `PaletteKeys`, `HighContrastKeys`) — a mistyped member fails at build time.
 
 ```xml
 <Border Background="{DynamicResource SemiColorPrimary}" />
