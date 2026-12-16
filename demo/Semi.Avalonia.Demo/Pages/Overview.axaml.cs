@@ -71,4 +71,13 @@ public partial class Overview : ContentPage
             <semi:AvaloniaEditSemiTheme />
         </Application.Styles>
         """;
+
+    public string MediaPlayerInstall { get; set; } = "dotnet add package Semi.Avalonia.MediaPlayer";
+
+    public string MediaPlayerStyle { get; set; } =
+        """
+        <Application.Styles>
+            <semi:MediaSemiTheme />
+        </Application.Styles>
+        """;
 }
