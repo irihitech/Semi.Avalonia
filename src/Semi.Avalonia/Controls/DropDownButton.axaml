@@ -110,7 +110,7 @@
                     Padding="{TemplateBinding Padding}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding CornerRadius}">
-                    <DockPanel HorizontalSpacing="8">
+                    <DockPanel HorizontalSpacing="{DynamicResource DropDownButtonContentSpacing}">
                         <PathIcon
                             Name="DropDownGlyph"
                             DockPanel.Dock="Right"

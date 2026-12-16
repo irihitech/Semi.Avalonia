@@ -24,7 +24,7 @@
                         Command="{Binding LineUp, RelativeSource={RelativeSource TemplatedParent}}"
                         CornerRadius="0"
                         MinHeight="0"
-                        Padding="0 4"
+                        Padding="{DynamicResource MenuScrollViewerButtonPadding}"
                         DockPanel.Dock="Top"
                         RenderTransform="{x:Null}">
                         <RepeatButton.IsVisible>
@@ -51,7 +51,7 @@
                         Command="{Binding LineDown, RelativeSource={RelativeSource TemplatedParent}}"
                         CornerRadius="0"
                         MinHeight="0"
-                        Padding="0 4"
+                        Padding="{DynamicResource MenuScrollViewerButtonPadding}"
                         DockPanel.Dock="Bottom"
                         RenderTransform="{x:Null}">
                         <RepeatButton.IsVisible>
@@ -138,8 +138,8 @@
                             <ContentControl
                                 Name="PART_ToggleIconPresenter"
                                 Grid.Column="0"
-                                Width="16"
-                                Height="16"
+                                Width="{DynamicResource MenuItemIconWidth}"
+                                Height="{DynamicResource MenuItemIconHeight}"
                                 Margin="{DynamicResource MenuItemIconMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -148,8 +148,8 @@
                             <Viewbox
                                 Name="PART_IconPresenter"
                                 Grid.Column="1"
-                                Width="16"
-                                Height="16"
+                                Width="{DynamicResource MenuItemIconWidth}"
+                                Height="{DynamicResource MenuItemIconHeight}"
                                 Margin="{DynamicResource MenuItemIconMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -202,7 +202,7 @@
                             MinHeight="{DynamicResource MenuFlyoutMinHeight}"
                             MaxWidth="{DynamicResource MenuFlyoutMaxWidth}"
                             MaxHeight="{DynamicResource MenuFlyoutMaxHeight}"
-                            Margin="8"
+                            Margin="{DynamicResource MenuItemSubmenuBorderMargin}"
                             Padding="{DynamicResource MenuFlyoutPadding}"
                             HorizontalAlignment="Stretch"
                             Background="{DynamicResource MenuFlyoutBackground}"
@@ -294,8 +294,11 @@
             <Setter Property="IsVisible" Value="True" />
             <Setter Property="Content">
                 <Template>
-                    <Ellipse Fill="{Binding $parent[MenuItem].Foreground}"
-                             Margin="4" Width="6" Height="6" />
+                    <Ellipse
+                        Fill="{Binding $parent[MenuItem].Foreground}"
+                        Margin="{DynamicResource MenuItemRadioDotMargin}"
+                        Width="{DynamicResource MenuItemRadioDotWidth}"
+                        Height="{DynamicResource MenuItemRadioDotHeight}" />
                 </Template>
             </Setter>
         </Style>
@@ -342,7 +345,7 @@
                                 MinHeight="{DynamicResource MenuFlyoutMinHeight}"
                                 MaxWidth="{DynamicResource MenuFlyoutMaxWidth}"
                                 MaxHeight="{DynamicResource MenuFlyoutMaxHeight}"
-                                Margin="8"
+                                Margin="{DynamicResource MenuItemSubmenuBorderMargin}"
                                 Padding="{DynamicResource MenuFlyoutPadding}"
                                 HorizontalAlignment="Stretch"
                                 Background="{DynamicResource MenuFlyoutBackground}"

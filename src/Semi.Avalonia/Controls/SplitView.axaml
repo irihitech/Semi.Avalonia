@@ -28,7 +28,7 @@
                                 ContentTemplate="{TemplateBinding PaneTemplate}" />
                             <Rectangle
                                 Name="HCPaneBorder"
-                                Width="1"
+                                Width="{DynamicResource SplitViewSeparatorThickness}"
                                 HorizontalAlignment="Right"
                                 Fill="{DynamicResource SplitViewSeparatorBackground}" />
                         </Panel>
@@ -118,7 +118,7 @@
                                 ContentTemplate="{TemplateBinding PaneTemplate}" />
                             <Rectangle
                                 Name="HCPaneBorder"
-                                Width="1"
+                                Width="{DynamicResource SplitViewSeparatorThickness}"
                                 HorizontalAlignment="Left"
                                 Fill="{DynamicResource SplitViewSeparatorBackground}" />
                         </Panel>
@@ -206,7 +206,7 @@
                                 ContentTemplate="{TemplateBinding PaneTemplate}" />
                             <Rectangle
                                 Name="HCPaneBorder"
-                                Height="1"
+                                Height="{DynamicResource SplitViewSeparatorThickness}"
                                 VerticalAlignment="Bottom"
                                 Fill="{DynamicResource SplitViewSeparatorBackground}" />
                         </Panel>
@@ -297,7 +297,7 @@
                                 ContentTemplate="{TemplateBinding PaneTemplate}" />
                             <Rectangle
                                 Name="HCPaneBorder"
-                                Height="1"
+                                Height="{DynamicResource SplitViewSeparatorThickness}"
                                 VerticalAlignment="Top"
                                 Fill="{DynamicResource SplitViewSeparatorBackground}" />
                         </Panel>

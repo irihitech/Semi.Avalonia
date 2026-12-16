@@ -25,7 +25,7 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type HeaderedContentControl}" TargetType="HeaderedContentControl">
-        <Setter Property="Padding" Value="3" />
+        <Setter Property="Padding" Value="{DynamicResource HeaderedContentControlPadding}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border

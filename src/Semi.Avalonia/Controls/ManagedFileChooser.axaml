@@ -24,8 +24,8 @@
             <ControlTemplate x:DataType="internal:ManagedFileChooserViewModel" TargetType="dialogs:ManagedFileChooser">
                 <DockPanel>
                     <Border
-                        Margin="8"
-                        Padding="4"
+                        Margin="{DynamicResource ManagedFileChooserQuickLinksMargin}"
+                        Padding="{DynamicResource ManagedFileChooserQuickLinksPadding}"
                         DockPanel.Dock="Left"
                         Theme="{DynamicResource CardBorder}">
                         <ListBox
@@ -35,7 +35,7 @@
                             SelectedIndex="{Binding QuickLinksSelectedIndex}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource ManagedFileChooserQuickLinkSpacing}">
                                         <PathIcon
                                             Theme="{DynamicResource InnerPathIcon}"
                                             Data="{Binding IconKey, Converter={StaticResource Icons}}"
@@ -48,7 +48,7 @@
                     </Border>
                     <DockPanel
                         Name="NavBar"
-                        Margin="8,8,8,0"
+                        Margin="{DynamicResource ManagedFileChooserNavBarMargin}"
                         VerticalAlignment="Center"
                         DockPanel.Dock="Top">
                         <Button
@@ -66,10 +66,10 @@
                             </TextBox.KeyBindings>
                         </TextBox>
                     </DockPanel>
-                    <DockPanel Margin="8,0,8,8" DockPanel.Dock="Bottom">
-                        <DockPanel Margin="0,0,0,8" DockPanel.Dock="Top">
+                    <DockPanel Margin="{DynamicResource ManagedFileChooserBottomBarMargin}" DockPanel.Dock="Bottom">
+                        <DockPanel Margin="{DynamicResource ManagedFileChooserFilterOptionsMargin}" DockPanel.Dock="Top">
                             <ComboBox
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource ManagedFileChooserFilterMargin}"
                                 DockPanel.Dock="Right"
                                 IsVisible="{Binding ShowFilters}"
                                 ItemsSource="{Binding Filters}"
@@ -89,20 +89,20 @@
                             HorizontalAlignment="Right"
                             Rows="1">
                             <Button
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource ManagedFileChooserActionButtonMargin}"
                                 Classes="Primary"
                                 Command="{Binding Ok}"
                                 Content="{DynamicResource STRING_CHOOSER_DIALOG_OK}" />
                             <Button
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource ManagedFileChooserActionButtonMargin}"
                                 Classes="Danger"
                                 Command="{Binding Cancel}"
                                 Content="{DynamicResource STRING_CHOOSER_DIALOG_CANCEL}" />
                         </UniformGrid>
                     </DockPanel>
                     <Border
-                        Margin="8"
-                        Padding="8"
+                        Margin="{DynamicResource ManagedFileChooserFilesMargin}"
+                        Padding="{DynamicResource ManagedFileChooserFilesPadding}"
                         Theme="{DynamicResource CardBorder}">
                         <DockPanel Grid.IsSharedSizeScope="True">
                             <Grid
@@ -111,29 +111,29 @@
                                 DockPanel.Dock="Top">
                                 <Grid.Styles>
                                     <Style Selector="TextBlock">
-                                        <Setter Property="Height" Value="24" />
+                                        <Setter Property="Height" Value="{DynamicResource ManagedFileChooserColumnHeaderHeight}" />
                                         <Setter Property="VerticalAlignment" Value="Center" />
-                                        <Setter Property="Margin" Value="8 0 0 0 " />
+                                        <Setter Property="Margin" Value="{DynamicResource ManagedFileChooserColumnHeaderMargin}" />
                                     </Style>
                                 </Grid.Styles>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="20" SharedSizeGroup="Icon" />
-                                    <ColumnDefinition Width="16" SharedSizeGroup="Splitter" />
-                                    <ColumnDefinition Width="275" SharedSizeGroup="Name" />
-                                    <ColumnDefinition Width="16" SharedSizeGroup="Splitter" />
-                                    <ColumnDefinition Width="200" SharedSizeGroup="Modified" />
-                                    <ColumnDefinition Width="16" SharedSizeGroup="Splitter" />
-                                    <ColumnDefinition Width="150" SharedSizeGroup="Type" />
-                                    <ColumnDefinition Width="16" SharedSizeGroup="Splitter" />
-                                    <ColumnDefinition Width="200" SharedSizeGroup="Size" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserIconColumnWidth}" SharedSizeGroup="Icon" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserSplitterColumnWidth}" SharedSizeGroup="Splitter" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserNameColumnWidth}" SharedSizeGroup="Name" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserSplitterColumnWidth}" SharedSizeGroup="Splitter" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserModifiedColumnWidth}" SharedSizeGroup="Modified" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserSplitterColumnWidth}" SharedSizeGroup="Splitter" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserTypeColumnWidth}" SharedSizeGroup="Type" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserSplitterColumnWidth}" SharedSizeGroup="Splitter" />
+                                    <ColumnDefinition Width="{DynamicResource ManagedFileChooserSizeColumnWidth}" SharedSizeGroup="Size" />
                                 </Grid.ColumnDefinitions>
-                                <GridSplitter Grid.Column="1" Width="1" />
+                                <GridSplitter Grid.Column="1" Width="{DynamicResource ManagedFileChooserGridSplitterWidth}" />
                                 <TextBlock Grid.Column="2" Text="{DynamicResource STRING_CHOOSER_NAME_COLUMN}" />
-                                <GridSplitter Grid.Column="3" Width="1" />
+                                <GridSplitter Grid.Column="3" Width="{DynamicResource ManagedFileChooserGridSplitterWidth}" />
                                 <TextBlock Grid.Column="4" Text="{DynamicResource STRING_CHOOSER_DATEMODIFIED_COLUMN}" />
-                                <GridSplitter Grid.Column="5" Width="1" />
+                                <GridSplitter Grid.Column="5" Width="{DynamicResource ManagedFileChooserGridSplitterWidth}" />
                                 <TextBlock Grid.Column="6" Text="{DynamicResource STRING_CHOOSER_TYPE_COLUMN}" />
-                                <GridSplitter Grid.Column="7" Width="1" />
+                                <GridSplitter Grid.Column="7" Width="{DynamicResource ManagedFileChooserGridSplitterWidth}" />
                                 <TextBlock Grid.Column="8" Text="{DynamicResource STRING_CHOOSER_SIZE_COLUMN}" />
                             </Grid>
                             <ListBox
@@ -193,8 +193,8 @@
 
     <ControlTheme x:Key="{x:Type dialogs:ManagedFileChooserOverwritePrompt}"
                   TargetType="dialogs:ManagedFileChooserOverwritePrompt">
-        <Setter Property="MaxWidth" Value="400" />
-        <Setter Property="Padding" Value="10" />
+        <Setter Property="MaxWidth" Value="{DynamicResource ManagedFileChooserOverwritePromptMaxWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ManagedFileChooserOverwritePromptPadding}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Background="{TemplateBinding Background}"
@@ -202,7 +202,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}">
-                    <StackPanel Spacing="10">
+                    <StackPanel Spacing="{DynamicResource ManagedFileChooserOverwritePromptSpacing}">
                         <TextBlock TextWrapping="Wrap">
                             <TextBlock.Text>
                                 <MultiBinding>
@@ -215,7 +215,7 @@
                             </TextBlock.Text>
                         </TextBlock>
                         <StackPanel HorizontalAlignment="Right"
-                                    Spacing="10"
+                                    Spacing="{DynamicResource ManagedFileChooserOverwritePromptSpacing}"
                                     Orientation="Horizontal">
                             <Button Theme="{StaticResource SolidButton}"
                                     Content="{DynamicResource STRING_CHOOSER_DIALOG_OK}"

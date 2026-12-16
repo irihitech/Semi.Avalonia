@@ -97,7 +97,7 @@
     <ControlTemplate x:Key="TableViewColumnHeaderResizerTemplate" TargetType="Thumb">
         <Border Background="Transparent">
             <Rectangle
-                Width="1"
+                Width="{DynamicResource TableViewColumnHeaderResizerLineWidth}"
                 Fill="{DynamicResource TableViewLineBrush}"
                 HorizontalAlignment="Center" />
         </Border>

@@ -247,7 +247,7 @@
     <ControlTheme x:Key="ButtonRadioGroupListBoxItem" TargetType="ListBoxItem">
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Padding" Value="{DynamicResource RadioButtonButtonDefaultPadding}" />
-        <Setter Property="Margin" Value="2" />
+        <Setter Property="Margin" Value="{DynamicResource RadioButtonButtonMargin}" />
         <Setter Property="FontWeight" Value="{DynamicResource RadioButtonButtonFontWeight}" />
         <Setter Property="FontSize" Value="{DynamicResource RadioButtonButtonDefaultFontSize}" />
         <Setter Property="Foreground" Value="{DynamicResource RadioButtonButtonUncheckedForeground}" />
@@ -336,7 +336,7 @@
                                 Height="{DynamicResource RadioButtonIconRadius}"
                                 Fill="{DynamicResource RadioButtonUncheckIconDefaultBackground}"
                                 Stroke="{DynamicResource RadioButtonUncheckIconDefaultBorderBrush}"
-                                StrokeThickness="1"
+                                StrokeThickness="{DynamicResource RadioButtonUncheckIconDefaultThickness}"
                                 UseLayoutRounding="False" />
 
                             <Ellipse

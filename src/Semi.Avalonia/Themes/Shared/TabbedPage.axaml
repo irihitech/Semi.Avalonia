@@ -1,5 +1,8 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!--  TabbedPage reuses TabControl's theme and defines colors only  -->
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi">
+    <!--  TabbedPage reuses TabControl's theme; the page styles only override the item padding  -->
+    <StaticResource x:Key="TabbedPageCardItemPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <StaticResource x:Key="TabbedPageButtonItemPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessBaseTight}" />
 </ResourceDictionary>

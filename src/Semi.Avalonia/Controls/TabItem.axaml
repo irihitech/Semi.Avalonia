@@ -96,7 +96,7 @@
         x:Key="{x:Type TabItem}"
         BasedOn="{StaticResource BaseTabItem}"
         TargetType="TabItem">
-        <Setter Property="Padding" Value="8 4" />
+        <Setter Property="Padding" Value="{DynamicResource TabItemDefaultPadding}" />
 
         <Style Selector="^:selected /template/ Border#PART_RootBorder">
             <Setter Property="BorderBrush" Value="{DynamicResource TabItemLinePipeSelectedBackground}" />
@@ -112,18 +112,18 @@
         </Style>
 
         <Style Selector="^[TabStripPlacement=Top]">
-            <Setter Property="BorderThickness" Value="0 0 0 2" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemDefaultTopBorderThickness}" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="^[TabStripPlacement=Bottom]">
-            <Setter Property="BorderThickness" Value="0 2 0 0" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemDefaultBottomBorderThickness}" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="^[TabStripPlacement=Left]">
-            <Setter Property="BorderThickness" Value="2 0 0 0" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemDefaultLeftBorderThickness}" />
         </Style>
         <Style Selector="^[TabStripPlacement=Right]">
-            <Setter Property="BorderThickness" Value="0 0 2 0" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemDefaultRightBorderThickness}" />
         </Style>
     </ControlTheme>
 
@@ -158,22 +158,22 @@
         </Style>
 
         <Style Selector="^[TabStripPlacement=Top]">
-            <Setter Property="Margin" Value="0 0 24 0" />
-            <Setter Property="Padding" Value="4 16 4 14" />
-            <Setter Property="BorderThickness" Value="0 0 0 2" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemLineMargin}" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemLineTopPadding}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemLineTopBorderThickness}" />
         </Style>
         <Style Selector="^[TabStripPlacement=Bottom]">
-            <Setter Property="Margin" Value="0 0 24 0" />
-            <Setter Property="Padding" Value="4 14 4 16" />
-            <Setter Property="BorderThickness" Value="0 2 0 0" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemLineMargin}" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemLineBottomPadding}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemLineBottomBorderThickness}" />
         </Style>
         <Style Selector="^[TabStripPlacement=Left]">
-            <Setter Property="Padding" Value="12" />
-            <Setter Property="BorderThickness" Value="2 0 0 0" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemLineVerticalPadding}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemLineLeftBorderThickness}" />
         </Style>
         <Style Selector="^[TabStripPlacement=Right]">
-            <Setter Property="Padding" Value="12" />
-            <Setter Property="BorderThickness" Value="0 0 2 0" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemLineVerticalPadding}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource TabItemLineRightBorderThickness}" />
         </Style>
     </ControlTheme>
 
@@ -197,39 +197,39 @@
         </Style>
 
         <Style Selector="^[TabStripPlacement=Top]">
-            <Setter Property="Margin" Value="0 0 8 0" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemCardHorizontalMargin}" />
             <Setter Property="MinHeight" Value="{DynamicResource TabItemCardDefaultHeight}" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Padding" Value="12 0" />
-            <Setter Property="CornerRadius" Value="3 3 0 0" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemCardHorizontalPadding}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource TabItemCardTopCornerRadius}" />
             <Style Selector="^:selected">
-                <Setter Property="BorderThickness" Value="1 1 1 0" />
+                <Setter Property="BorderThickness" Value="{DynamicResource TabItemCardTopBorderThickness}" />
             </Style>
         </Style>
         <Style Selector="^[TabStripPlacement=Bottom]">
-            <Setter Property="Margin" Value="0 0 8 0" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemCardHorizontalMargin}" />
             <Setter Property="MinHeight" Value="{DynamicResource TabItemCardDefaultHeight}" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Padding" Value="12 0" />
-            <Setter Property="CornerRadius" Value="0 0 3 3" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemCardHorizontalPadding}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource TabItemCardBottomCornerRadius}" />
             <Style Selector="^:selected">
-                <Setter Property="BorderThickness" Value="1 0 1 1" />
+                <Setter Property="BorderThickness" Value="{DynamicResource TabItemCardBottomBorderThickness}" />
             </Style>
         </Style>
         <Style Selector="^[TabStripPlacement=Left]">
-            <Setter Property="Margin" Value="0 0 0 8" />
-            <Setter Property="Padding" Value="12 8" />
-            <Setter Property="CornerRadius" Value="3 0 0 3" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemCardVerticalMargin}" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemCardVerticalPadding}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource TabItemCardLeftCornerRadius}" />
             <Style Selector="^:selected">
-                <Setter Property="BorderThickness" Value="1 1 0 1" />
+                <Setter Property="BorderThickness" Value="{DynamicResource TabItemCardLeftBorderThickness}" />
             </Style>
         </Style>
         <Style Selector="^[TabStripPlacement=Right]">
-            <Setter Property="Margin" Value="0 0 0 8" />
-            <Setter Property="Padding" Value="12 8" />
-            <Setter Property="CornerRadius" Value="0 3 3 0" />
+            <Setter Property="Margin" Value="{DynamicResource TabItemCardVerticalMargin}" />
+            <Setter Property="Padding" Value="{DynamicResource TabItemCardVerticalPadding}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource TabItemCardRightCornerRadius}" />
             <Style Selector="^:selected">
-                <Setter Property="BorderThickness" Value="0 1 1 1" />
+                <Setter Property="BorderThickness" Value="{DynamicResource TabItemCardRightBorderThickness}" />
             </Style>
         </Style>
     </ControlTheme>
@@ -259,14 +259,14 @@
         </Style>
 
         <Style Selector="^[TabStripPlacement=Top], ^[TabStripPlacement=Bottom]">
-            <Setter Property="TabItem.Margin" Value="0 0 8 0" />
+            <Setter Property="TabItem.Margin" Value="{DynamicResource TabItemButtonHorizontalMargin}" />
             <Setter Property="TabItem.VerticalContentAlignment" Value="Center" />
             <Setter Property="TabItem.MinHeight" Value="{DynamicResource TabItemCardDefaultHeight}" />
-            <Setter Property="TabItem.Padding" Value="12 0" />
+            <Setter Property="TabItem.Padding" Value="{DynamicResource TabItemButtonHorizontalPadding}" />
         </Style>
         <Style Selector="^[TabStripPlacement=Left], ^[TabStripPlacement=Right]">
-            <Setter Property="TabItem.Margin" Value="0 0 0 8" />
-            <Setter Property="TabItem.Padding" Value="12 8" />
+            <Setter Property="TabItem.Margin" Value="{DynamicResource TabItemButtonVerticalMargin}" />
+            <Setter Property="TabItem.Padding" Value="{DynamicResource TabItemButtonVerticalPadding}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

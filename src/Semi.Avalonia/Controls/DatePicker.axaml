@@ -8,12 +8,12 @@
         </StackPanel>
     </Design.PreviewWith>
     <ControlTheme x:Key="{x:Type DatePickerPresenter}" TargetType="DatePickerPresenter">
-        <Setter Property="Width" Value="296" />
-        <Setter Property="MinWidth" Value="296" />
-        <Setter Property="MaxHeight" Value="300" />
+        <Setter Property="Width" Value="{DynamicResource DatePickerPresenterWidth}" />
+        <Setter Property="MinWidth" Value="{DynamicResource DatePickerPresenterWidth}" />
+        <Setter Property="MaxHeight" Value="{DynamicResource DatePickerPresenterMaxHeight}" />
         <Setter Property="Background" Value="{DynamicResource DateTimePickerPopupBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DateTimePickerPopupBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="{DynamicResource DatePickerPresenterBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource DateTimePickerPopupCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="DatePickerPresenter">
@@ -74,13 +74,13 @@
                                 <Rectangle
                                     Name="PART_FirstSpacer"
                                     Grid.Column="1"
-                                    Width="1"
+                                    Width="{DynamicResource DatePickerSeparatorThickness}"
                                     HorizontalAlignment="Center"
                                     Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                                 <Rectangle
                                     Name="PART_SecondSpacer"
                                     Grid.Column="3"
-                                    Width="1"
+                                    Width="{DynamicResource DatePickerSeparatorThickness}"
                                     HorizontalAlignment="Center"
                                     Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                             </Grid>
@@ -101,7 +101,7 @@
                                 </Button>
                                 <Rectangle
                                     Grid.Column="1"
-                                    Width="1"
+                                    Width="{DynamicResource DatePickerSeparatorThickness}"
                                     Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                                 <Button
                                     Name="PART_DismissButton"
@@ -116,7 +116,7 @@
                                 <Rectangle
                                     Grid.Column="0"
                                     Grid.ColumnSpan="3"
-                                    Height="1"
+                                    Height="{DynamicResource DatePickerSeparatorThickness}"
                                     VerticalAlignment="Top"
                                     Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                             </Grid>
@@ -142,7 +142,7 @@
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="{DynamicResource DateTimePickerButtonDefaultHeight}" />
-        <Setter Property="MinWidth" Value="296" />
+        <Setter Property="MinWidth" Value="{DynamicResource DatePickerMinWidth}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="DatePicker">
                 <DataValidationErrors>
@@ -175,7 +175,7 @@
                                     ColumnDefinitions="78*,Auto,132*,Auto,78*">
                                     <TextBlock
                                         Name="PART_DayTextBlock"
-                                        Padding="12,0"
+                                        Padding="{DynamicResource DatePickerSegmentPadding}"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontFamily="{TemplateBinding FontFamily}"
@@ -184,7 +184,7 @@
                                         Text="{DynamicResource STRING_DATEPICKER_DAY_TEXT}" />
                                     <TextBlock
                                         Name="PART_MonthTextBlock"
-                                        Padding="12,0"
+                                        Padding="{DynamicResource DatePickerSegmentPadding}"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontFamily="{TemplateBinding FontFamily}"
@@ -194,7 +194,7 @@
                                         TextAlignment="Left" />
                                     <TextBlock
                                         Name="PART_YearTextBlock"
-                                        Padding="12,0"
+                                        Padding="{DynamicResource DatePickerSegmentPadding}"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontFamily="{TemplateBinding FontFamily}"
@@ -204,13 +204,13 @@
                                     <Rectangle
                                         Name="PART_FirstSpacer"
                                         Grid.Column="1"
-                                        Width="1"
+                                        Width="{DynamicResource DatePickerSeparatorThickness}"
                                         HorizontalAlignment="Center"
                                         Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                                     <Rectangle
                                         Name="PART_SecondSpacer"
                                         Grid.Column="3"
-                                        Width="1"
+                                        Width="{DynamicResource DatePickerSeparatorThickness}"
                                         HorizontalAlignment="Center"
                                         Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                                 </Grid>
@@ -218,7 +218,7 @@
                                     Name="PART_Icon"
                                     Grid.Column="1"
                                     Theme="{DynamicResource InnerPathIcon}"
-                                    Margin="0,0,8,0"
+                                    Margin="{DynamicResource DatePickerIconMargin}"
                                     Data="{DynamicResource DatePickerIconGlyph}"
                                     Foreground="{DynamicResource DateTimePickerIconForeground}" />
                             </Grid>
@@ -238,7 +238,7 @@
                             Name="ClearButton"
                             Grid.Column="1"
                             Theme="{DynamicResource GlyphButton}"
-                            Margin="0,0,9,0"
+                            Margin="{DynamicResource DatePickerClearButtonMargin}"
                             Command="{Binding $parent[DatePicker].Clear}"
                             Content="{DynamicResource IconButtonClearData}"
                             IsVisible="False"

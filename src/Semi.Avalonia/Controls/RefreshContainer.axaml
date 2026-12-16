@@ -25,7 +25,7 @@
     <ControlTheme x:Key="{x:Type RefreshVisualizer}" TargetType="RefreshVisualizer">
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="IsHitTestVisible" Value="False" />
-        <Setter Property="Height" Value="100" />
+        <Setter Property="Height" Value="{DynamicResource RefreshVisualizerHeight}" />
         <Setter Property="Background" Value="{DynamicResource RefreshVisualizerIconBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource RefreshVisualizerIconForeground}" />
         <Setter Property="Content">
@@ -36,7 +36,7 @@
                     Height="{DynamicResource RefreshVisualizerIconSize}"
                     StartAngle="0"
                     Stroke="{DynamicResource RefreshVisualizerIconForeground}"
-                    StrokeThickness="3"
+                    StrokeThickness="{DynamicResource RefreshVisualizerIconStrokeThickness}"
                     StrokeLineCap="Round"
                     SweepAngle="270" />
             </Template>
@@ -44,7 +44,7 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <Grid Name="PART_Root"
-                      MinHeight="80"
+                      MinHeight="{DynamicResource RefreshVisualizerMinHeight}"
                       Background="{TemplateBinding Background}" />
             </ControlTemplate>
         </Setter>

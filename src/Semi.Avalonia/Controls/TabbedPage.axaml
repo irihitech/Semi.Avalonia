@@ -52,7 +52,7 @@
                             BasedOn="{StaticResource CardTabItem}"
                             TargetType="TabItem">
                             <Style Selector="^[TabStripPlacement=Top], ^[TabStripPlacement=Bottom]">
-                                <Setter Property="TabItem.Padding" Value="8" />
+                                <Setter Property="TabItem.Padding" Value="{DynamicResource TabbedPageCardItemPadding}" />
                                 <Setter Property="TabItem.Margin" Value="0" />
                                 <Setter Property="TabItem.HorizontalContentAlignment" Value="Center" />
                                 <Setter Property="TabItem.VerticalContentAlignment" Value="Center" />
@@ -84,7 +84,7 @@
                             BasedOn="{StaticResource ButtonTabItem}"
                             TargetType="TabItem">
                             <Style Selector="^[TabStripPlacement=Top], ^[TabStripPlacement=Bottom]">
-                                <Setter Property="TabItem.Padding" Value="12" />
+                                <Setter Property="TabItem.Padding" Value="{DynamicResource TabbedPageButtonItemPadding}" />
                                 <Setter Property="TabItem.Margin" Value="0" />
                                 <Setter Property="TabItem.HorizontalContentAlignment" Value="Center" />
                                 <Setter Property="TabItem.VerticalContentAlignment" Value="Center" />

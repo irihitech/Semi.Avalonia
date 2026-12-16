@@ -9,7 +9,7 @@
                 <DockPanel LastChildFill="True">
                     <ContentControl
                         Name="InlineDataValidationContentControl"
-                        Margin="0,4,0,0"
+                        Margin="{DynamicResource DataValidationErrorsInlineContentMargin}"
                         Content="{Binding (DataValidationErrors.Errors)}"
                         ContentTemplate="{TemplateBinding ErrorTemplate}"
                         DataContext="{TemplateBinding Owner}"
@@ -83,7 +83,7 @@
                 <Panel Name="PART_InlineErrorTemplatePanel" Background="Transparent">
                     <Panel.Styles>
                         <Style Selector="Panel#PART_InlineErrorTemplatePanel">
-                            <Setter Property="Margin" Value="8,0" />
+                            <Setter Property="Margin" Value="{DynamicResource TooltipDataValidationErrorsIconMargin}" />
                         </Style>
                         <Style Selector="Panel#PART_InlineErrorTemplatePanel ToolTip">
                             <Setter Property="BorderBrush" Value="{DynamicResource DataValidationErrorsForeground}" />

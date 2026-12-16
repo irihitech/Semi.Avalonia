@@ -9,8 +9,8 @@
     </Design.PreviewWith>
     
     <ControlTheme x:Key="PipsPagerButton" TargetType="Button">
-        <Setter Property="Width" Value="24" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="Width" Value="{DynamicResource PipsPagerButtonWidth}" />
+        <Setter Property="Height" Value="{DynamicResource PipsPagerButtonHeight}" />
         <Setter Property="Foreground" Value="{DynamicResource PipsPagerButtonForeground}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
@@ -30,7 +30,7 @@
     
     <ControlTheme x:Key="PipsPagerIndicatorDotListBoxItem" TargetType="ListBoxItem">
         <Setter Property="Foreground" Value="{DynamicResource PipsPagerIndicatorForeground}" />
-        <Setter Property="Margin" Value="4" />
+        <Setter Property="Margin" Value="{DynamicResource PipsPagerIndicatorMargin}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate TargetType="ListBoxItem">

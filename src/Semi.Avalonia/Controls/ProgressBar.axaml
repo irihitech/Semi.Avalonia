@@ -156,8 +156,8 @@
         </Style>
 
         <Style Selector="^:horizontal">
-            <Setter Property="MinWidth" Value="200" />
-            <Setter Property="MinHeight" Value="4" />
+            <Setter Property="MinWidth" Value="{DynamicResource ProgressBarHorizontalMinWidth}" />
+            <Setter Property="MinHeight" Value="{DynamicResource ProgressBarHorizontalMinHeight}" />
             <Style Selector="^ /template/ Border#PART_Indicator">
                 <Setter Property="HorizontalAlignment" Value="Left" />
             </Style>
@@ -172,11 +172,11 @@
                 <Style Selector="^ /template/ LayoutTransformControl#PART_LayoutTransformControl">
                     <Setter Property="Grid.Column" Value="0" />
                     <Setter Property="Grid.Row" Value="1" />
-                    <Setter Property="Margin" Value="0 0 16 0" />
-                    <Setter Property="MinWidth" Value="45" />
+                    <Setter Property="Margin" Value="{DynamicResource ProgressBarTextLeftMargin}" />
+                    <Setter Property="MinWidth" Value="{DynamicResource ProgressBarTextHorizontalMinWidth}" />
                 </Style>
                 <Style Selector="^ /template/ Border#ProgressBarRoot">
-                    <Setter Property="MinHeight" Value="4" />
+                    <Setter Property="MinHeight" Value="{DynamicResource ProgressBarHorizontalMinHeight}" />
                     <Setter Property="VerticalAlignment" Value="Center" />
                 </Style>
             </Style>
@@ -184,11 +184,11 @@
                 <Style Selector="^ /template/ LayoutTransformControl#PART_LayoutTransformControl">
                     <Setter Property="Grid.Column" Value="2" />
                     <Setter Property="Grid.Row" Value="1" />
-                    <Setter Property="Margin" Value="16 0 0 0" />
-                    <Setter Property="MinWidth" Value="45" />
+                    <Setter Property="Margin" Value="{DynamicResource ProgressBarTextRightMargin}" />
+                    <Setter Property="MinWidth" Value="{DynamicResource ProgressBarTextHorizontalMinWidth}" />
                 </Style>
                 <Style Selector="^ /template/ Border#ProgressBarRoot">
-                    <Setter Property="MinHeight" Value="4" />
+                    <Setter Property="MinHeight" Value="{DynamicResource ProgressBarHorizontalMinHeight}" />
                     <Setter Property="VerticalAlignment" Value="Center" />
                 </Style>
             </Style>
@@ -200,8 +200,8 @@
                     <RotateTransform Angle="90" />
                 </Setter>
             </Style>
-            <Setter Property="MinWidth" Value="4" />
-            <Setter Property="MinHeight" Value="200" />
+            <Setter Property="MinWidth" Value="{DynamicResource ProgressBarVerticalMinWidth}" />
+            <Setter Property="MinHeight" Value="{DynamicResource ProgressBarVerticalMinHeight}" />
             <Style Selector="^ /template/ Border#PART_Indicator">
                 <Setter Property="VerticalAlignment" Value="Top" />
             </Style>
@@ -215,11 +215,11 @@
                 <Style Selector="^ /template/ LayoutTransformControl#PART_LayoutTransformControl">
                     <Setter Property="Grid.Column" Value="1" />
                     <Setter Property="Grid.Row" Value="0" />
-                    <Setter Property="Margin" Value="0 0 0 16" />
-                    <Setter Property="MinHeight" Value="45" />
+                    <Setter Property="Margin" Value="{DynamicResource ProgressBarTextTopMargin}" />
+                    <Setter Property="MinHeight" Value="{DynamicResource ProgressBarTextVerticalMinHeight}" />
                 </Style>
                 <Style Selector="^ /template/ Border#ProgressBarRoot">
-                    <Setter Property="MinWidth" Value="4" />
+                    <Setter Property="MinWidth" Value="{DynamicResource ProgressBarVerticalMinWidth}" />
                     <Setter Property="HorizontalAlignment" Value="Center" />
                 </Style>
             </Style>
@@ -227,11 +227,11 @@
                 <Style Selector="^ /template/ LayoutTransformControl#PART_LayoutTransformControl">
                     <Setter Property="Grid.Column" Value="1" />
                     <Setter Property="Grid.Row" Value="2" />
-                    <Setter Property="Margin" Value="0 16 0 0" />
-                    <Setter Property="MinHeight" Value="45" />
+                    <Setter Property="Margin" Value="{DynamicResource ProgressBarTextBottomMargin}" />
+                    <Setter Property="MinHeight" Value="{DynamicResource ProgressBarTextVerticalMinHeight}" />
                 </Style>
                 <Style Selector="^ /template/ Border#ProgressBarRoot">
-                    <Setter Property="MinWidth" Value="4" />
+                    <Setter Property="MinWidth" Value="{DynamicResource ProgressBarVerticalMinWidth}" />
                     <Setter Property="HorizontalAlignment" Value="Center" />
                 </Style>
             </Style>
@@ -310,7 +310,7 @@
     <ControlTheme x:Key="ProgressRing" TargetType="ProgressBar">
         <Setter Property="Foreground" Value="{DynamicResource ProgressBarIndicatorBrush}" />
         <Setter Property="Background" Value="{DynamicResource ProgressBarBackground}" />
-        <Setter Property="BorderThickness" Value="6" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ProgressRingBorderThickness}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="ProgressBar">
                 <Panel>
