@@ -19,7 +19,7 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="8 0" />
+        <Setter Property="Padding" Value="{DynamicResource CalendarDatePickerPadding}" />
         <Setter Property="MinHeight" Value="{DynamicResource CalendarDatePickerDefaultHeight}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="CalendarDatePicker">
@@ -82,7 +82,7 @@
                                 Name="ClearButton"
                                 Grid.Column="1"
                                 Theme="{DynamicResource GlyphButton}"
-                                Margin="8 0"
+                                Margin="{DynamicResource CalendarDatePickerIconButtonMargin}"
                                 Content="{DynamicResource IconButtonClearData}"
                                 Command="{Binding $parent[CalendarDatePicker].Clear}"
                                 Focusable="False"
@@ -91,7 +91,7 @@
                                 Name="PART_Button"
                                 Grid.Column="1"
                                 Theme="{DynamicResource GlyphButton}"
-                                Margin="8 0"
+                                Margin="{DynamicResource CalendarDatePickerIconButtonMargin}"
                                 Content="{DynamicResource CalendarDatePickerIconGlyph}"
                                 Focusable="False" />
                             <Popup
@@ -102,7 +102,7 @@
                                 Placement="BottomEdgeAlignedLeft"
                                 PlacementTarget="{TemplateBinding}">
                                 <Border
-                                    Margin="4"
+                                    Margin="{DynamicResource CalendarDatePickerPopupMargin}"
                                     BoxShadow="{DynamicResource CalendarDatePickerPopupBoxShadows}"
                                     CornerRadius="{DynamicResource CalendarCornerRadius}">
                                     <Calendar

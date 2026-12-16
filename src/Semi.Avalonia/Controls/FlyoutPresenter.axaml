@@ -23,7 +23,7 @@
             <ControlTemplate TargetType="FlyoutPresenter">
                 <Border
                     Name="LayoutRoot"
-                    Margin="4"
+                    Margin="{DynamicResource FlyoutBorderMargin}"
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
@@ -64,7 +64,7 @@
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="CornerRadius" Value="{DynamicResource FlyoutCornerRadius}" />
-        <Setter Property="Margin" Value="4" />
+        <Setter Property="Margin" Value="{DynamicResource FlyoutBorderMargin}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="FlyoutPresenter">
                 <Border

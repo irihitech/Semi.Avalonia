@@ -3,10 +3,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ControlTheme x:Key="{x:Type GridSplitter}" TargetType="GridSplitter">
         <Setter Property="Focusable" Value="True" />
-        <Setter Property="MinWidth" Value="6" />
-        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="MinWidth" Value="{DynamicResource GridSplitterMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource GridSplitterMinHeight}" />
         <Setter Property="ClipToBounds" Value="False" />
-        <Setter Property="Padding" Value="2" />
+        <Setter Property="Padding" Value="{DynamicResource GridSplitterPadding}" />
         <Setter Property="Background" Value="{DynamicResource GridSplitterBackground}" />
         <Setter Property="PreviewContent">
             <Template>

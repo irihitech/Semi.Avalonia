@@ -7,7 +7,7 @@
                 <Grid>
                     <Border
                         Name="FocusTarget"
-                        Margin="0,-10"
+                        Margin="{DynamicResource SliderFocusTargetMargin}"
                         Background="Transparent" />
                     <Border
                         Name="TrackBackground"
@@ -27,7 +27,7 @@
                 <Grid>
                     <Border
                         Name="FocusTarget"
-                        Margin="0,-10"
+                        Margin="{DynamicResource SliderFocusTargetMargin}"
                         Background="Transparent" />
                     <Border
                         Name="TrackBackground"
@@ -88,7 +88,7 @@
                                 Name="TopTickBar"
                                 Grid.Row="0"
                                 Height="{DynamicResource SliderTickHorizontalHeight}"
-                                Margin="0,0,0,4"
+                                Margin="{DynamicResource SliderTopTickBarMargin}"
                                 VerticalAlignment="Bottom"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -103,7 +103,7 @@
                                 Name="BottomTickBar"
                                 Grid.Row="2"
                                 Height="{DynamicResource SliderTickHorizontalHeight}"
-                                Margin="0,4,0,0"
+                                Margin="{DynamicResource SliderBottomTickBarMargin}"
                                 VerticalAlignment="Top"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -167,7 +167,7 @@
                                 Name="LeftTickBar"
                                 Grid.Column="0"
                                 Width="{DynamicResource SliderTickVerticalWidth}"
-                                Margin="0,0,4,0"
+                                Margin="{DynamicResource SliderLeftTickBarMargin}"
                                 HorizontalAlignment="Right"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -182,7 +182,7 @@
                                 Name="RightTickBar"
                                 Grid.Column="2"
                                 Width="{DynamicResource SliderTickVerticalWidth}"
-                                Margin="4,0,0,0"
+                                Margin="{DynamicResource SliderRightTickBarMargin}"
                                 HorizontalAlignment="Left"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"

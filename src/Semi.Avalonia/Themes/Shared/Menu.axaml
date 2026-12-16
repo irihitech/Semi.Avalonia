@@ -4,6 +4,7 @@
     xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="MenuScrollViewerUpButtonGlyph" ResourceKey="{x:Static semi:IconKeys.TriangleUp}" />
     <StaticResource x:Key="MenuScrollViewerDownButtonGlyph" ResourceKey="{x:Static semi:IconKeys.TriangleDown}" />
+    <Thickness x:Key="MenuScrollViewerButtonPadding">0 4</Thickness>
     <StaticResource x:Key="MenuItemExpandIconGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronRight}" />
     <StaticResource x:Key="MenuCheckGlyph" ResourceKey="{x:Static semi:IconKeys.Tick}" />
     <!--  MenuFlyout  -->
@@ -16,6 +17,7 @@
     <x:Double x:Key="MenuFlyoutMaxWidth">600</x:Double>
     <StaticResource x:Key="MenuFlyoutFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeRegular}" />
     <StaticResource x:Key="MenuFlyoutFontWeight" ResourceKey="{x:Static semi:VariableKeys.FontWeightRegular}" />
+    <StaticResource x:Key="MenuFlyoutBorderMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessExtraTight}" />
     <!--  MenuItem  -->
     <Thickness x:Key="TopLevelMenuItemPadding">16 0</Thickness>
     <StaticResource x:Key="TopLevelMenuItemMinHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlDefault}" />
@@ -23,7 +25,13 @@
     <StaticResource x:Key="MenuItemCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
     <x:Double x:Key="MenuItemSeparatorHeight">1</x:Double>
     <StaticResource x:Key="MenuItemSeparatorMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessSuperTight}" />
+    <StaticResource x:Key="MenuItemIconWidth" ResourceKey="{x:Static semi:VariableKeys.WidthIconMedium}" />
+    <StaticResource x:Key="MenuItemIconHeight" ResourceKey="{x:Static semi:VariableKeys.WidthIconMedium}" />
     <Thickness x:Key="MenuItemIconMargin">0 0 8 0</Thickness>
+    <StaticResource x:Key="MenuItemRadioDotMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessExtraTight}" />
+    <x:Double x:Key="MenuItemRadioDotWidth">6</x:Double>
+    <x:Double x:Key="MenuItemRadioDotHeight">6</x:Double>
     <Thickness x:Key="MenuItemInputGestureTextMargin">4 0</Thickness>
     <Thickness x:Key="MenuItemExpandIconMargin">4 0</Thickness>
+    <StaticResource x:Key="MenuItemSubmenuBorderMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
 </ResourceDictionary>

@@ -66,7 +66,7 @@
                                 Classes="Tertiary"
                                 Height="{TemplateBinding BarHeight}"
                                 Width="{TemplateBinding BarHeight}"
-                                Padding="8"
+                                Padding="{DynamicResource NavigationPageBackButtonPadding}"
                                 IsVisible="{TemplateBinding IsBackButtonEffectivelyVisible}"
                                 Theme="{StaticResource BorderlessButton}">
                                 <Panel Background="Transparent">
@@ -87,7 +87,7 @@
                                 Content="{Binding CurrentPage?.Header, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}"
                                 ContentTemplate="{Binding CurrentPage?.HeaderTemplate, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}"
                                 VerticalAlignment="Center"
-                                Margin="12,0" />
+                                Margin="{DynamicResource NavigationPageHeaderMargin}" />
                             <ContentPresenter
                                 Name="PART_TopCommandBar"
                                 Grid.Column="2"
@@ -101,7 +101,7 @@
                         ZIndex="1"
                         VerticalAlignment="Top"
                         IsVisible="False"
-                        Height="4"
+                        Height="{DynamicResource NavigationPageBarShadowHeight}"
                         Background="{DynamicResource NavigationPageBarShadowBackground}"
                         IsHitTestVisible="False" />
                     <ContentPresenter

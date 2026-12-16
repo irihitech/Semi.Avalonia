@@ -51,7 +51,7 @@
         <Setter Property="Template">
             <ControlTemplate TargetType="CalendarItem">
                 <Border
-                    Padding="16"
+                    Padding="{DynamicResource CalendarItemPadding}"
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
@@ -150,7 +150,7 @@
 
     <ControlTheme x:Key="{x:Type CalendarButton}" TargetType="CalendarButton">
         <Setter Property="ClickMode" Value="Release" />
-        <Setter Property="Margin" Value="2" />
+        <Setter Property="Margin" Value="{DynamicResource CalendarButtonMargin}" />
         <Setter Property="Foreground" Value="{DynamicResource CalendarItemCalendarButtonForeground}" />
         <Setter Property="Background" Value="{DynamicResource CalendarItemCalendarButtonBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource CalendarItemCalendarButtonBorderBrush}" />
@@ -210,8 +210,8 @@
 
     <ControlTheme x:Key="{x:Type CalendarDayButton}" TargetType="CalendarDayButton">
         <Setter Property="ClickMode" Value="Release" />
-        <Setter Property="Margin" Value="2" />
-        <Setter Property="Padding" Value="4" />
+        <Setter Property="Margin" Value="{DynamicResource CalendarDayButtonMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource CalendarDayButtonPadding}" />
         <Setter Property="Foreground" Value="{DynamicResource CalendarItemCalendarDayButtonForeground}" />
         <Setter Property="Background" Value="{DynamicResource CalendarItemCalendarDayButtonBackground}" />
         <Setter Property="CornerRadius" Value="{DynamicResource CalendarItemCalendarDayButtonCornerRadius}" />
